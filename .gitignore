@@ -1,0 +1,10 @@
+# Netlify CLI
+.netlify/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs locais
+*.log

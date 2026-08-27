@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRC 9048 Potibat | Robótica, STEAM e Gracious Professionalism</title>
+  <meta name="description" content="Site oficial da FRC 9048 Potibat, equipe de robótica da FIRST Robotics Competition. Conheça nossa história, robôs, projetos de impacto e patrocinadores.">
+
+  <!-- Fontes: Rajdhani (display/técnica), Inter (texto corrido), JetBrains Mono (dados/telemetria) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css?v=20260827-sponsor-ak">
+</head>
+<body>
+
+  <!-- =========================================================
+       CABEÇALHO / NAVEGAÇÃO
+       Fixo no topo, com efeito de "vidro" ao rolar a página (ver script.js)
+  ========================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+
+      <!-- Identidade da equipe no lado esquerdo do cabeçalho -->
+      <a href="#home" class="logo" aria-label="FRC 9048 Potibat - Início">
+        <img src="assets/logo-potibat.png" alt="Logo da equipe FRC 9048 Potibat">
+        <span class="logo-name">POTIBAT</span>
+      </a>
+
+      <!-- Navegação principal (desktop) -->
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#home" class="nav-link active" data-nav>Home</a></li>
+          <li><a href="#sobre" class="nav-link" data-nav>Sobre a Equipe</a></li>
+          <li><a href="#robos" class="nav-link" data-nav>Nossos Robôs</a></li>
+          <li><a href="#projetos" class="nav-link" data-nav>Projetos</a></li>
+          <li><a href="#pontos-coleta" class="nav-link" data-nav>Pontos de Coleta</a></li>
+          <li><a href="#patrocinadores" class="nav-link" data-nav>Patrocinadores</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botão hambúrguer (mobile) -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Navegação mobile (painel deslizante) -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação mobile">
+      <ul>
+        <li><a href="#home" class="nav-link" data-nav>Home</a></li>
+        <li><a href="#sobre" class="nav-link" data-nav>Sobre a Equipe</a></li>
+        <li><a href="#robos" class="nav-link" data-nav>Nossos Robôs</a></li>
+        <li><a href="#projetos" class="nav-link" data-nav>Projetos</a></li>
+        <li><a href="#pontos-coleta" class="nav-link" data-nav>Pontos de Coleta</a></li>
+        <li><a href="#patrocinadores" class="nav-link" data-nav>Patrocinadores</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         HERO / HOME
+         Elemento de assinatura: moldura estilo "mira de visão"
+         (referência às câmeras de tracking de AprilTag do robô)
+    ========================================================== -->
+    <section id="home" class="hero">
+      <!-- Vídeos otimizados para web; a ordem inicial é sorteada em script.js -->
+      <div class="hero-video-stage" aria-hidden="true">
+        <video class="hero-video" data-hero-video muted playsinline preload="auto"></video>
+        <video class="hero-video" data-hero-video muted playsinline preload="metadata"></video>
+      </div>
+      <div class="hero-video-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+
+        <!-- Conteúdo principal da apresentação -->
+        <div class="hud-frame reveal">
+          <p class="hud-label">// TEAM_ID: 9048 — STATUS: <span class="status-dot" aria-hidden="true"></span> ONLINE</p>
+
+          <h1 class="hero-title">FRC 9048<br><span class="text-accent">POTIBAT</span></h1>
+
+          <p class="hero-subtitle">
+            Nossa equipe de robótica da <strong>FIRST Robotics Competition</strong> é formada por estudantes apaixonados por ciência, tecnologia e inovação.
+            promovendo STEAM dentro e fora da arena.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#sobre" class="btn btn-primary">Conheça Nossa História</a>
+            <a href="#patrocinadores" class="btn btn-outline">Seja um Patrocinador</a>
+            <a href="#pontos-coleta" class="btn btn-outline" data-collection-entry>Pontos de coleta de tampinhas</a>
+          </div>
+        </div>
+
+        <!-- Barra de telemetria / estatísticas rápidas -->
+        <div class="telemetry-bar reveal">
+          <div class="telemetry-item">
+            <span class="telemetry-value">2021</span>
+            <span class="telemetry-label">Fundação</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">14</span>
+            <span class="telemetry-label">Membros Ativos</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">06</span>
+            <span class="telemetry-label">Temporadas</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-value">05</span>
+            <span class="telemetry-label">Prêmios</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         SOBRE A EQUIPE
+    ========================================================== -->
+    <section id="sobre" class="section section-about">
+      <div class="container">
+
+        <p class="eyebrow reveal">// SOBRE_A_EQUIPE</p>
+        <h2 class="section-title reveal">Mais do que Robôs</h2>
+
+        <div class="about-grid">
+          <!-- Texto institucional -->
+          <div class="about-text reveal">
+            <p>
+              A <strong>FRC 9048 Potibat</strong> nasceu da vontade de transformar a educação técnica
+              da nossa região através da robótica competitiva. Participamos da
+              <strong>FIRST Robotics Competition (FRC)</strong>, o maior e mais desafiador programa
+              de robótica estudantil do mundo, onde equipes têm poucas semanas para projetar,
+              construir e programar um robô capaz de competir em desafios de altíssima complexidade.
+            </p>
+            <p>
+              <!-- TODO: personalize este parágrafo com a história real da equipe -->
+              Mais do que construir máquinas, formamos pessoas. Acreditamos na filosofia do
+              <em>"Gracious Professionalism"</em> — competir com intensidade, mas sempre com respeito,
+              gentileza e colaboração, mesmo com os times adversários. Para nós, cada parafuso apertado
+              é também uma lição de trabalho em equipe, liderança e responsabilidade social.
+            </p>
+
+            <!-- Grid de valores fundamentais -->
+            <div class="values-grid">
+              <article class="value-card value-card-interactive">
+                <span class="value-index">01</span>
+                <h3>Coopertition®</h3>
+                <p>Competir com intensidade e cooperar com generosidade — ao mesmo tempo.</p>
+                <span class="impact-card-cta" aria-hidden="true">Entenda esse valor <span>→</span></span>
+                <button
+                  type="button"
+                  class="impact-card-open value-card-open"
+                  data-open-project="coopertition"
+                  aria-haspopup="dialog"
+                  aria-controls="coopertition-dialog"
+                  aria-label="Abrir explicação sobre Coopertition"
+                ></button>
+              </article>
+              <article class="value-card value-card-interactive">
+                <span class="value-index">02</span>
+                <h3>Gracious Professionalism</h3>
+                <p>Fazer o seu melhor trabalho enquanto trata as pessoas com respeito e cuidado.</p>
+                <span class="impact-card-cta" aria-hidden="true">Entenda esse valor <span>→</span></span>
+                <button
+                  type="button"
+                  class="impact-card-open value-card-open"
+                  data-open-project="gracious-professionalism"
+                  aria-haspopup="dialog"
+                  aria-controls="gracious-professionalism-dialog"
+                  aria-label="Abrir explicação sobre Gracious Professionalism"
+                ></button>
+              </article>
+              <article class="value-card value-card-interactive">
+                <span class="value-index">03</span>
+                <h3>Inclusão</h3>
+                <p>Robótica para todos: gênero, origem ou experiência prévia não são barreiras.</p>
+                <span class="impact-card-cta" aria-hidden="true">Entenda esse valor <span>→</span></span>
+                <button
+                  type="button"
+                  class="impact-card-open value-card-open"
+                  data-open-project="inclusao"
+                  aria-haspopup="dialog"
+                  aria-controls="inclusao-dialog"
+                  aria-label="Abrir explicação sobre Inclusão"
+                ></button>
+              </article>
+              <article class="value-card value-card-interactive">
+                <span class="value-index">04</span>
+                <h3>Impacto Local</h3>
+                <p>Levar ciência, tecnologia e inspiração para dentro da nossa comunidade.</p>
+                <span class="impact-card-cta" aria-hidden="true">Entenda esse valor <span>→</span></span>
+                <button
+                  type="button"
+                  class="impact-card-open value-card-open"
+                  data-open-project="impacto-local"
+                  aria-haspopup="dialog"
+                  aria-controls="impacto-local-dialog"
+                  aria-label="Abrir explicação sobre Impacto Local"
+                ></button>
+              </article>
+            </div>
+          </div>
+
+          <!-- Logo oficial da equipe em destaque -->
+          <div class="about-media reveal">
+            <div class="team-logo-frame">
+              <img src="assets/logo-potibat.png" alt="Logo da equipe FRC 9048 Potibat" class="team-logo">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VITRINE DE ROBÔS
+    ========================================================== -->
+    <section id="robos" class="section section-robots">
+      <div class="container">
+
+        <p class="eyebrow reveal">// VITRINE_DE_ROBÔS</p>
+        <h2 class="section-title reveal">Nossos Robôs</h2>
+        <p class="section-lead reveal">
+          Cada temporada da FIRST traz um jogo novo e um robô novo, projetado do zero em
+          poucas semanas de "build season". Confira nosso portfólio.
+        </p>
+
+        <!-- Galeria de robôs por temporada -->
+        <div class="robots-grid">
+
+          <article class="robot-card robot-card-interactive reveal">
+            <div class="img-placeholder">
+              <img src="assets/robots/ginga/ginga-em-partida.jpg" alt="Robô Ginga da equipe 9048 em uma partida da temporada REBUILT">
+            </div>
+            <div class="robot-info">
+              <span class="robot-season">TEMPORADA 2026 · REBUILT</span>
+              <h3 class="robot-name">Ginga</h3>
+              <p>Ágil e compacto, o Ginga usa um intake frontal de roletes para recolher o FUEL da arena e conduzi-lo ao interior do robô.</p>
+              <span class="impact-card-cta" aria-hidden="true">Conheça o robô <span>→</span></span>
+            </div>
+            <button
+              type="button"
+              class="impact-card-open robot-card-open"
+              data-open-project="ginga"
+              aria-haspopup="dialog"
+              aria-controls="ginga-dialog"
+              aria-label="Abrir detalhes do robô Ginga"
+            ></button>
+          </article>
+
+          <article class="robot-card robot-card-interactive reveal">
+            <div class="img-placeholder">
+              <img
+                src="assets/robots/boy-4-0/boy-4-0-reefscape.jpg"
+                alt="Robô Boy 4.0 da equipe FRC 9048 Potibat na temporada REEFSCAPE"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="robot-info">
+              <span class="robot-season">TEMPORADA 2025 · REEFSCAPE</span>
+              <h3 class="robot-name">Boy 4.0</h3>
+              <p>Construído para atuar no Reef, o Boy 4.0 marcou uma nova evolução mecânica da Potibat na manipulação de Coral.</p>
+              <span class="impact-card-cta" aria-hidden="true">Conheça o robô <span>→</span></span>
+            </div>
+            <button
+              type="button"
+              class="impact-card-open robot-card-open"
+              data-open-project="boy-4-0"
+              aria-haspopup="dialog"
+              aria-controls="boy-4-0-dialog"
+              aria-label="Abrir detalhes do robô Boy 4.0"
+            ></button>
+          </article>
+
+          <article class="robot-card robot-card-interactive reveal">
+            <div class="img-placeholder">
+              <img
+                src="assets/robots/boy-3-0/boy-3-0-crescendo.jpg"
+                alt="Equipe FRC 9048 Potibat com o robô Boy 3.0 da temporada CRESCENDO"
+                class="robot-photo-focus-bottom"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="robot-info">
+              <span class="robot-season">TEMPORADA 2024 · CRESCENDO</span>
+              <h3 class="robot-name">Boy 3.0</h3>
+              <p>Na temporada das Notes, o Boy 3.0 consolidou a experiência da equipe em ciclos de coleta, posicionamento e pontuação.</p>
+              <span class="impact-card-cta" aria-hidden="true">Conheça o robô <span>→</span></span>
+            </div>
+            <button
+              type="button"
+              class="impact-card-open robot-card-open"
+              data-open-project="boy-3-0"
+              aria-haspopup="dialog"
+              aria-controls="boy-3-0-dialog"
+              aria-label="Abrir detalhes do robô Boy 3.0"
+            ></button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJETOS / CONQUISTAS DE IMPACTO
+    ========================================================== -->
+    <section id="projetos" class="section section-impact">
+      <div class="container">
+
+        <p class="eyebrow reveal">// PROJETOS_DE_IMPACTO</p>
+        <h2 class="section-title reveal">Conquistas &amp; Iniciativas Sociais</h2>
+        <p class="section-lead reveal">
+          Levamos STEAM além da arena de competição: workshops, mentorias e ações sociais
+          que multiplicam o impacto da robótica na nossa comunidade.
+        </p>
+
+        <!-- Grid de cards de projetos -->
+        <div class="impact-grid">
+
+          <article class="impact-card impact-card-interactive reveal">
+            <img src="assets/projects/poti-transforma.png" alt="Logo do projeto PotiTransforma" class="projeto-img">
+            <h3>PotiTransforma</h3>
+            <p>O PotiTransforma converte tampinhas plásticas em mobilidade e cuidado: a cada 300 kg arrecadados, uma cadeira de rodas ou de banho é doada a quem precisa.</p>
+            <span class="impact-card-cta" aria-hidden="true">Conheça o projeto <span>→</span></span>
+            <button
+              type="button"
+              class="impact-card-open"
+              data-open-project="poti-transforma"
+              aria-haspopup="dialog"
+              aria-controls="poti-transforma-dialog"
+              aria-label="Abrir detalhes do projeto PotiTransforma"
+            ></button>
+          </article>
+
+          <article class="impact-card impact-card-interactive reveal">
+            <!-- Imagem do Projeto no lugar do ícone ◆ -->
+            <img src="assets/projects/batsorriso.png" alt="Logo do projeto BatSorriso" class="projeto-img">
+            <h3>BatSorriso</h3>
+            <p>O BatSorriso promove alegria, acolhimento e inclusão para crianças em tratamento oncológico e jovens com TEA no Rio Grande do Norte.</p>
+            <span class="impact-card-cta" aria-hidden="true">Conheça o projeto <span>→</span></span>
+            <button
+              type="button"
+              class="impact-card-open"
+              data-open-project="bat-sorriso"
+              aria-haspopup="dialog"
+              aria-controls="bat-sorriso-dialog"
+              aria-label="Abrir detalhes do projeto BatSorriso"
+            ></button>
+          </article>
+
+          <article class="impact-card impact-card-interactive reveal">
+            <img src="assets/projects/educatrip.png" alt="Logo do projeto EducaTrip" class="projeto-img">
+            <h3>EducaTrip</h3>
+            <p>O EducaTrip enfrenta a desigualdade no acesso à tecnologia, levando experiências de robótica e aprendizagem STEAM a escolas públicas e comunidades.</p>
+            <span class="impact-card-cta" aria-hidden="true">Conheça o projeto <span>→</span></span>
+            <button
+              type="button"
+              class="impact-card-open"
+              data-open-project="educatrip"
+              aria-haspopup="dialog"
+              aria-controls="educatrip-dialog"
+              aria-label="Abrir detalhes do projeto EducaTrip"
+            ></button>
+          </article>
+
+          <article class="impact-card impact-card-interactive reveal">
+            <img src="assets/projects/seniors-trainee.png" alt="Logo do projeto Seniors Trainee" class="projeto-img">
+            <h3>Seniors Trainee</h3>
+            <p>O Seniors Trainee é um programa de mentoria e formação prática que acompanha jovens nos primeiros passos da robótica, da construção à programação e aos testes.</p>
+            <span class="impact-card-cta" aria-hidden="true">Conheça o projeto <span>→</span></span>
+            <button
+              type="button"
+              class="impact-card-open"
+              data-open-project="seniors-trainee"
+              aria-haspopup="dialog"
+              aria-controls="seniors-trainee-dialog"
+              aria-label="Abrir detalhes do projeto Seniors Trainee"
+            ></button>
+          </article>
+
+          <article class="impact-card impact-card-interactive reveal">
+            <img src="assets/projects/batsertao.png" alt="Logo do projeto BatSertão" class="projeto-img">
+            <h3>BatSertão</h3>
+            <p>O projeto BatSertão combate a desigualdade tecnológica no Rio Grande do Norte, levando oficinas de robótica e astronáutica a estudantes de escolas públicas com acesso limitado ao pensamento científico.</p>
+            <span class="impact-card-cta" aria-hidden="true">Conheça o projeto <span>→</span></span>
+            <button
+              type="button"
+              class="impact-card-open"
+              data-open-project="bat-sertao"
+              aria-haspopup="dialog"
+              aria-controls="bat-sertao-dialog"
+              aria-label="Abrir detalhes do projeto Bat Sertão"
+            ></button>
+          </article>
+
+          <article class="impact-card impact-card-interactive reveal">
+            <img src="assets/projects/potibatnews.png" alt="Logo do projeto PotibatNews" class="projeto-img">
+            <h3>Pot1BatNews</h3>
+            <p>O projeto enfrenta o desconhecimento generalizado sobre o universo FIRST e a robótica educacional, barreiras que acentuam a desigualdade no desenvolvimento social.</p>
+            <span class="impact-card-cta" aria-hidden="true">Conheça o projeto <span>→</span></span>
+            <button
+              type="button"
+              class="impact-card-open"
+              data-open-project="potibat-news"
+              aria-haspopup="dialog"
+              aria-controls="potibat-news-dialog"
+              aria-label="Abrir detalhes do projeto Pot1BatNews"
+            ></button>
+          </article>
+
+        </div>
+
+        <!-- Linha do tempo / lista de prêmios -->
+
+        <div class="awards-panel reveal">
+          <h3 class="awards-title">Prêmios &amp; Reconhecimentos</h3>
+          <ul class="awards-list">
+            <li>
+              <span class="award-year">2025</span>
+              <span class="award-name">Team Spirit Award — Nacional</span>
+            </li>
+            <li>
+              <span class="award-year">2024</span>
+              <span class="award-name">Team Spirit Award — Nacional</span>
+            </li>
+            <li>
+              <span class="award-year">2023</span>
+              <span class="award-name">Team Spirit Award — Nacional</span> 
+            </li>
+            <li>
+              <span class="award-year">2022</span>
+              <span class="award-name">Team Spirit Award — Nacional</span>
+            </li>
+            <li>
+              <span class="award-year">2021</span>
+              <span class="award-name">Gracious Professionalism e Dean's List — Nacional</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         POTI TRANSFORMA / PONTOS DE COLETA
+    ========================================================== -->
+    <section id="pontos-coleta" class="section section-collection" aria-labelledby="collection-title">
+      <div class="container">
+        <div class="collection-layout">
+          <div class="collection-copy reveal">
+            <p class="eyebrow">// POTI_TRANSFORMA</p>
+            <h2 class="section-title" id="collection-title">Pontos de coleta de tampinhas</h2>
+            <p class="section-lead">
+              Tampinhas que iriam para o descarte se transformam em mobilidade e cuidado.
+              Encontre a unidade SESI mais próxima e leve sua contribuição.
+            </p>
+
+            <div class="collection-impact" aria-label="A cada 300 quilos de tampinhas, uma cadeira é doada">
+              <strong>300 KG</strong>
+              <span>de tampinhas</span>
+              <span class="collection-impact-arrow" aria-hidden="true">→</span>
+              <strong>1 CADEIRA</strong>
+              <span>de rodas ou de banho doada</span>
+            </div>
+
+            <button type="button" class="btn btn-primary collection-location-button" data-find-collection>
+              Usar minha localização
+            </button>
+            <p class="collection-privacy">Sua localização é usada somente no navegador para calcular a rota e não é armazenada.</p>
+            <p class="collection-status" data-collection-status role="status" aria-live="polite">
+              Permita o acesso à localização para descobrir qual ponto está mais perto de você.
+            </p>
+          </div>
+
+          <div class="collection-map-shell reveal">
+            <div
+              id="collection-map"
+              class="collection-map"
+              role="region"
+              aria-label="Mapa com os pontos de coleta do Poti Transforma"
+            ></div>
+            <div class="collection-map-fallback" data-collection-map-fallback>
+              <span class="collection-loader" aria-hidden="true"></span>
+              <p>Carregando mapa dos pontos de coleta...</p>
+            </div>
+            <div class="collection-route-summary" data-route-summary hidden></div>
+          </div>
+        </div>
+
+        <div class="collection-points" data-collection-points aria-label="Lista de pontos de coleta">
+          <article class="collection-point-card reveal" data-collection-card="sao-goncalo">
+            <div class="collection-point-meta">
+              <span data-point-rank>PONTO 01</span>
+              <span data-point-distance>Distância disponível após permitir a localização</span>
+            </div>
+            <h3>SESI Escola São Gonçalo do Amarante</h3>
+            <address>Av. Bacharel Tomaz Landim, 351 — Igapó, São Gonçalo do Amarante/RN — CEP 59296-802</address>
+            <div class="collection-point-actions">
+              <button type="button" data-select-collection="sao-goncalo">Ver no mapa</button>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=-5.7783792%2C-35.2505322" target="_blank" rel="noopener noreferrer" data-external-route="sao-goncalo">Abrir rota ↗</a>
+            </div>
+          </article>
+
+          <article class="collection-point-card reveal" data-collection-card="mossoro">
+            <div class="collection-point-meta">
+              <span data-point-rank>PONTO 02</span>
+              <span data-point-distance>Distância disponível após permitir a localização</span>
+            </div>
+            <h3>SESI Escola Mossoró</h3>
+            <address>R. Benjamin Constant, 65 — Doze Anos, Mossoró/RN — CEP 59604-130</address>
+            <div class="collection-point-actions">
+              <button type="button" data-select-collection="mossoro">Ver no mapa</button>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=-5.189509%2C-37.348861" target="_blank" rel="noopener noreferrer" data-external-route="mossoro">Abrir rota ↗</a>
+            </div>
+          </article>
+
+          <article class="collection-point-card reveal" data-collection-card="macau">
+            <div class="collection-point-meta">
+              <span data-point-rank>PONTO 03</span>
+              <span data-point-distance>Distância disponível após permitir a localização</span>
+            </div>
+            <h3>SESI Escola Macau</h3>
+            <address>Rua Augusto Severo, 187 — Centro, Macau/RN — CEP 59500-000</address>
+            <div class="collection-point-actions">
+              <button type="button" data-select-collection="macau">Ver no mapa</button>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=-5.1175164%2C-36.632219" target="_blank" rel="noopener noreferrer" data-external-route="macau">Abrir rota ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PATROCINADORES / BOOSTER CLUB
+    ========================================================== -->
+    <section id="patrocinadores" class="section section-sponsors">
+      <div class="container">
+
+        <p class="eyebrow reveal">// BOOSTER_CLUB</p>
+        <h2 class="section-title reveal">Nossos Patrocinadores</h2>
+        <p class="section-lead reveal">
+          A FRC 9048 Potibat existe graças ao apoio de empresas e parceiros que acreditam
+          no potencial da educação através da robótica.
+        </p>
+
+        <!-- Vitrine única: parceiros principais em destaque e demais logos com tamanho uniforme -->
+        <div class="sponsor-showcase reveal">
+          <div class="sponsor-grid sponsor-grid-featured" aria-label="Patrocinadores em destaque">
+            <div class="sponsor-logo sponsor-logo-featured">
+              <img src="assets/sponsors/sesi.png" alt="Logo do SESI">
+            </div>
+            <div class="sponsor-logo sponsor-logo-featured">
+              <img src="assets/sponsors/senai.png" alt="Logo do SENAI">
+            </div>
+            <div class="sponsor-logo sponsor-logo-featured sponsor-logo-fiern">
+              <img src="assets/sponsors/fiern.png" alt="Logo da FIERN">
+            </div>
+          </div>
+
+          <div class="sponsor-grid sponsor-grid-standard" aria-label="Demais patrocinadores">
+            <div class="sponsor-logo">
+              <img src="assets/sponsors/dada-tv.png" alt="Logo da Dadá TV">
+            </div>
+            <div class="sponsor-logo">
+              <img src="assets/sponsors/massas-real-sabor.png" alt="Logo da Massas Real Sabor">
+            </div>
+            <div class="sponsor-logo">
+              <img src="assets/sponsors/nerd-print.jpg" alt="Logo da NerdPrint">
+            </div>
+            <div class="sponsor-logo sponsor-logo-mil-bolhas">
+              <img src="assets/sponsors/mil-bolhas.png" alt="Logo da Mil Bolhas">
+            </div>
+            <div class="sponsor-logo">
+              <img src="assets/sponsors/ak.jpg" alt="Logo da AK">
+            </div>
+          </div>
+        </div>
+
+        <div class="sponsor-cta reveal">
+          <p>Quer apoiar a próxima geração de engenheiros, programadores e líderes?</p>
+          <a href="https://www.instagram.com/frcteam9048/" class="btn btn-primary">Fale Conosco</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       VALOR FIRST — COOPERTITION
+  ========================================================== -->
+  <dialog class="project-dialog value-dialog" id="coopertition-dialog" aria-labelledby="coopertition-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <span class="value-dialog-mark" aria-hidden="true">01</span>
+        <div>
+          <p class="project-dialog-kicker">// FILOSOFIA_FIRST</p>
+          <h2 id="coopertition-title">Coopertition®</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar explicação sobre Coopertition">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              Coopertition® une cooperação e competição. Na FIRST, uma equipe busca seu melhor desempenho sem deixar de ajudar outras equipes a aprender, resolver problemas e também chegar à arena preparadas.
+            </p>
+
+            <h3>Competir sem deixar de colaborar</h3>
+            <p>
+              A competição continua intensa: cada equipe projeta sua estratégia, aperfeiçoa seu robô e luta pelo melhor resultado. A diferença está na forma de competir. Conhecimento, ferramentas, peças e experiências podem ser compartilhados quando outra equipe precisa, inclusive quando ela poderá se tornar uma adversária.
+            </p>
+
+            <h3>Como isso aparece na prática</h3>
+            <p>
+              Coopertition acontece quando estudantes ajudam a diagnosticar uma falha, emprestam um componente, explicam uma solução técnica, orientam uma equipe novata ou colaboram para que todos possam participar com segurança. O objetivo não é facilitar a vitória de alguém, mas fortalecer o aprendizado e elevar o nível de toda a comunidade.
+            </p>
+
+            <h3>O que esse valor ensina</h3>
+            <p>
+              Ao perceber que o sucesso coletivo também importa, os participantes desenvolvem liderança, confiança e generosidade. Vencer é importante, mas criar oportunidades para que outras pessoas cresçam torna a experiência mais justa, inovadora e significativa.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Ideias centrais da Coopertition">
+              <li>Competição com respeito</li>
+              <li>Conhecimento compartilhado</li>
+              <li>Ajuda entre equipes</li>
+              <li>Crescimento coletivo</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       VALOR FIRST — GRACIOUS PROFESSIONALISM
+  ========================================================== -->
+  <dialog class="project-dialog value-dialog" id="gracious-professionalism-dialog" aria-labelledby="gracious-professionalism-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <span class="value-dialog-mark" aria-hidden="true">02</span>
+        <div>
+          <p class="project-dialog-kicker">// FILOSOFIA_FIRST</p>
+          <h2 id="gracious-professionalism-title">Gracious Professionalism</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar explicação sobre Gracious Professionalism">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              Gracious Professionalism® é a maneira FIRST de unir excelência técnica, integridade e respeito. Significa fazer um trabalho de alta qualidade enquanto se reconhece o valor das outras pessoas e o impacto das próprias atitudes sobre a comunidade.
+            </p>
+
+            <h3>Excelência com humanidade</h3>
+            <p>
+              Ser profissional não é apenas dominar ferramentas, cumprir prazos ou construir um robô competitivo. Também envolve comunicar-se com clareza, agir com honestidade, ouvir opiniões diferentes e tratar colegas, adversários, voluntários e mentores com consideração, mesmo sob pressão.
+            </p>
+
+            <h3>Como isso aparece na prática</h3>
+            <p>
+              Esse princípio orienta decisões seguras, o reconhecimento do trabalho de cada pessoa, a disposição para ajudar e a responsabilidade de admitir erros e corrigi-los. Na competição, permite celebrar conquistas sem diminuir ninguém e enfrentar resultados difíceis com maturidade e empatia.
+            </p>
+
+            <h3>Mais do que comportamento</h3>
+            <p>
+              Gracious Professionalism não é apenas ser educado. É entender que conhecimento e desempenho ganham mais valor quando são acompanhados de caráter. A equipe aprende a buscar grandes resultados sem abrir mão do cuidado, construindo relações de confiança que permanecem além da arena.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Ideias centrais do Gracious Professionalism">
+              <li>Trabalho de qualidade</li>
+              <li>Integridade nas decisões</li>
+              <li>Respeito e empatia</li>
+              <li>Responsabilidade coletiva</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       VALOR DA EQUIPE — INCLUSÃO
+  ========================================================== -->
+  <dialog class="project-dialog value-dialog" id="inclusao-dialog" aria-labelledby="inclusao-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <span class="value-dialog-mark" aria-hidden="true">03</span>
+        <div>
+          <p class="project-dialog-kicker">// VALOR_DA_EQUIPE</p>
+          <h2 id="inclusao-title">Inclusão</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar explicação sobre Inclusão">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              Para a Potibat, inclusão significa criar condições reais para que diferentes pessoas possam aprender, participar e contribuir. A robótica não pertence somente a quem já sabe programar ou construir: ela também precisa acolher quem está começando e reconhecer diferentes formas de pensar e criar.
+            </p>
+
+            <h3>Participação com oportunidade</h3>
+            <p>
+              Abrir as portas é apenas o primeiro passo. Uma experiência verdadeiramente inclusiva oferece orientação, linguagem acessível, respeito ao ritmo de cada pessoa e oportunidades de assumir responsabilidades. Assim, estudantes com trajetórias, habilidades e experiências distintas conseguem encontrar um espaço para crescer.
+            </p>
+
+            <h3>Muitos talentos, uma só equipe</h3>
+            <p>
+              Uma equipe de robótica precisa de muito mais do que conhecimento técnico. Comunicação, organização, criatividade, design, pesquisa, estratégia e cuidado com as pessoas são competências igualmente importantes. Valorizar esses talentos amplia a participação e torna as soluções mais completas.
+            </p>
+
+            <h3>Inclusão que se transforma em cultura</h3>
+            <p>
+              Quando todos podem perguntar, experimentar, errar e aprender com segurança, a diversidade deixa de ser apenas um discurso e passa a orientar as decisões da equipe. O resultado é um ambiente mais colaborativo, humano e preparado para inovar.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Ideias centrais da Inclusão">
+              <li>Acesso e acolhimento</li>
+              <li>Diferentes talentos</li>
+              <li>Aprendizado sem barreiras</li>
+              <li>Participação com respeito</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       VALOR DA EQUIPE — IMPACTO LOCAL
+  ========================================================== -->
+  <dialog class="project-dialog value-dialog" id="impacto-local-dialog" aria-labelledby="impacto-local-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <span class="value-dialog-mark" aria-hidden="true">04</span>
+        <div>
+          <p class="project-dialog-kicker">// VALOR_DA_EQUIPE</p>
+          <h2 id="impacto-local-title">Impacto Local</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar explicação sobre Impacto Local">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              Impacto local é usar o conhecimento desenvolvido na robótica para responder às necessidades das comunidades próximas. Para a Potibat, uma conquista só ganha sentido completo quando também inspira, forma ou melhora a vida de outras pessoas no Rio Grande do Norte.
+            </p>
+
+            <h3>STEAM para além da arena</h3>
+            <p>
+              Oficinas, mentorias e experiências práticas aproximam crianças e jovens da ciência e da tecnologia. Ao compartilhar ferramentas e aprendizados, a equipe ajuda a tornar a educação STEAM mais acessível e mostra que esses caminhos profissionais também podem começar dentro da comunidade.
+            </p>
+
+            <h3>Projetos conectados a necessidades reais</h3>
+            <p>
+              Iniciativas como PotiTransforma, EducaTrip, BatSorriso e BatSertão unem tecnologia, educação, sustentabilidade e solidariedade. Cada ação nasce de uma necessidade concreta e busca construir resultados que continuem relevantes depois que o evento termina.
+            </p>
+
+            <h3>Uma rede que multiplica resultados</h3>
+            <p>
+              Escolas, famílias, voluntários, empresas e instituições parceiras tornam esse trabalho possível. Ao mobilizar essa rede, a equipe amplia o alcance das ações e fortalece uma cultura em que conhecimento técnico e responsabilidade social caminham juntos.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Ideias centrais do Impacto Local">
+              <li>Educação STEAM</li>
+              <li>Necessidades reais</li>
+              <li>Parcerias comunitárias</li>
+              <li>Transformação duradoura</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO ROBÔ — GINGA
+  ========================================================== -->
+  <dialog class="project-dialog" id="ginga-dialog" aria-labelledby="ginga-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <span class="value-dialog-mark" aria-hidden="true">9048</span>
+        <div>
+          <p class="project-dialog-kicker">// ROBÔ_DA_TEMPORADA_2026</p>
+          <h2 id="ginga-title">Ginga</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do robô Ginga">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured">
+          <img
+            data-project-featured
+            data-project-fit="cover"
+            data-src="assets/robots/ginga/ginga-em-partida.jpg"
+            alt="Robô Ginga da equipe 9048 recolhendo FUEL durante uma partida da temporada REBUILT"
+            decoding="async"
+          >
+          <figcaption data-project-caption>O Ginga em ação na arena, cercado pelo FUEL amarelo da temporada REBUILT.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              Ginga é o robô da FRC 9048 Potibat para a temporada 2026, REBUILT. Seu projeto combina uma estrutura compacta com mecanismos pensados para atuar em uma partida dinâmica, na qual as alianças coletam e marcam FUEL, atravessam obstáculos e podem escalar a torre antes do fim do tempo.
+            </p>
+
+            <h3>Coleta rápida de FUEL</h3>
+            <p>
+              O conjunto frontal de roletes funciona como intake: ao tocar as bolas amarelas espalhadas pela arena, ele as conduz para dentro do robô. A abertura larga permite abordar várias peças em sequência e reduz o tempo gasto alinhando o chassi para cada coleta.
+            </p>
+
+            <h3>Compacto, visível e fácil de acompanhar</h3>
+            <p>
+              A estrutura baixa favorece a movimentação pelo campo, enquanto os painéis transparentes protegem componentes e permitem observar o caminho do FUEL pelo mecanismo. Essa visibilidade também ajuda a equipe a identificar comportamentos e realizar ajustes durante os testes.
+            </p>
+
+            <h3>Engenharia com identidade</h3>
+            <p>
+              O nome Ginga traduz a agilidade e a capacidade de adaptação buscadas no projeto. Da construção aos testes em campo, cada versão do robô transforma observações da equipe em melhorias mecânicas, elétricas e de controle.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Características do robô Ginga">
+              <li>Temporada REBUILT</li>
+              <li>Intake de roletes</li>
+              <li>Estrutura compacta</li>
+              <li>Desenvolvimento iterativo</li>
+            </ul>
+          </article>
+
+          <section class="project-dialog-gallery" aria-labelledby="ginga-gallery-title">
+            <p class="project-dialog-kicker">// GINGA_EM_CAMPO</p>
+            <h3 id="ginga-gallery-title">Registros do robô</h3>
+
+            <div class="project-gallery-grid">
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/robots/ginga/ginga-em-partida.jpg"
+                data-project-gallery-fit="cover"
+                data-project-gallery-alt="Robô Ginga recolhendo FUEL durante uma partida da temporada REBUILT"
+                data-project-gallery-caption="O Ginga em ação na arena, cercado pelo FUEL amarelo da temporada REBUILT."
+              >
+                <img data-src="assets/robots/ginga/ginga-em-partida.jpg" alt="Robô Ginga recolhendo FUEL durante uma partida da temporada REBUILT" loading="lazy" decoding="async">
+                <span>Ginga em partida</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/robots/ginga/ginga-coletando-fuel.jpg"
+                data-project-gallery-fit="cover"
+                data-project-gallery-alt="Robô Ginga entre diversas bolas amarelas de FUEL na arena"
+                data-project-gallery-caption="O intake frontal recolhe o FUEL espalhado pelo campo e o conduz ao interior do robô."
+              >
+                <img data-src="assets/robots/ginga/ginga-coletando-fuel.jpg" alt="Robô Ginga entre diversas bolas amarelas de FUEL na arena" loading="lazy" decoding="async">
+                <span>Coleta de FUEL</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO ROBÔ — BOY 4.0
+  ========================================================== -->
+  <dialog class="project-dialog project-dialog-compact" id="boy-4-0-dialog" aria-labelledby="boy-4-0-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <span class="value-dialog-mark" aria-hidden="true">4.0</span>
+        <div>
+          <p class="project-dialog-kicker">// ROBÔ_DA_TEMPORADA_2025</p>
+          <h2 id="boy-4-0-title">Boy 4.0</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do robô Boy 4.0">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured">
+          <img
+            data-project-featured
+            data-project-fit="contain"
+            data-src="assets/robots/boy-4-0/boy-4-0-reefscape.jpg"
+            alt="Robô Boy 4.0 da equipe FRC 9048 Potibat durante a temporada REEFSCAPE"
+            decoding="async"
+          >
+          <figcaption data-project-caption>Boy 4.0, o robô da Potibat para a temporada 2025, REEFSCAPE.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              Boy 4.0 representou a FRC 9048 Potibat na temporada 2025, REEFSCAPE presented by Haas. O desafio levou as alianças a posicionar Coral no Reef, remover Algae e, nos instantes finais, buscar pontos adicionais nas Cages da Barge.
+            </p>
+
+            <h3>Projetado para alcançar o Reef</h3>
+            <p>
+              A estrutura vertical registrada na foto foi desenvolvida para dar ao robô alcance e controle durante as ações de pontuação. O conjunto exigiu integração entre chassi, mecanismos, sensores e programação para transformar cada movimento em uma operação previsível na arena.
+            </p>
+
+            <h3>Uma nova etapa de evolução</h3>
+            <p>
+              O nome Boy 4.0 indica a continuidade de uma linha de robôs aprimorada a cada temporada. A equipe utilizou prototipagem, testes e ajustes sucessivos para adaptar o projeto às exigências de REEFSCAPE e ampliar sua experiência em sistemas de maior alcance.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Características do robô Boy 4.0">
+              <li>Temporada REEFSCAPE</li>
+              <li>Atuação no Reef</li>
+              <li>Estrutura vertical</li>
+              <li>Evolução iterativa</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO ROBÔ — BOY 3.0
+  ========================================================== -->
+  <dialog class="project-dialog project-dialog-compact" id="boy-3-0-dialog" aria-labelledby="boy-3-0-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <span class="value-dialog-mark" aria-hidden="true">3.0</span>
+        <div>
+          <p class="project-dialog-kicker">// ROBÔ_DA_TEMPORADA_2024</p>
+          <h2 id="boy-3-0-title">Boy 3.0</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do robô Boy 3.0">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured">
+          <img
+            data-project-featured
+            data-project-fit="contain"
+            data-src="assets/robots/boy-3-0/boy-3-0-crescendo.jpg"
+            alt="Equipe FRC 9048 Potibat reunida com o robô Boy 3.0 da temporada CRESCENDO"
+            decoding="async"
+          >
+          <figcaption data-project-caption>A equipe Potibat reunida com o Boy 3.0, robô da temporada 2024.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              Boy 3.0 foi o robô da FRC 9048 Potibat para a temporada 2024, CRESCENDO presented by Haas. No jogo, as alianças coletavam peças chamadas Notes, marcavam pontos no Amp e no Speaker e encerravam a partida buscando espaço e pontuação no Stage.
+            </p>
+
+            <h3>Do ciclo de coleta à pontuação</h3>
+            <p>
+              A temporada exigiu que mecânica, elétrica e programação trabalhassem como um único sistema. Cada ciclo dependia de deslocamento eficiente, aquisição das Notes, posicionamento no campo e execução consistente das ações planejadas pela equipe.
+            </p>
+
+            <h3>Base para a geração seguinte</h3>
+            <p>
+              O desenvolvimento do Boy 3.0 consolidou aprendizados que puderam ser levados aos projetos posteriores. Construção, testes e participação em equipe fortaleceram a capacidade da Potibat de analisar o jogo, dividir responsabilidades e transformar estratégia em soluções de engenharia.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Características do robô Boy 3.0">
+              <li>Temporada CRESCENDO</li>
+              <li>Manipulação de Notes</li>
+              <li>Integração de sistemas</li>
+              <li>Aprendizado coletivo</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO PROJETO — POTI TRANSFORMA
+  ========================================================== -->
+  <dialog class="project-dialog" id="poti-transforma-dialog" aria-labelledby="poti-transforma-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <img src="assets/projects/poti-transforma.png" alt="" class="project-dialog-logo">
+        <div>
+          <p class="project-dialog-kicker">// PROJETO_DE_IMPACTO</p>
+          <h2 id="poti-transforma-title">PotiTransforma</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do PotiTransforma">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured">
+          <img
+            data-project-featured
+            data-project-fit="cover"
+            data-src="assets/projects/poti-transforma/pontos-de-coleta.jpg"
+            alt="Recipientes cheios de tampinhas arrecadadas pela campanha Tampinha da Inclusão"
+            decoding="async"
+          >
+          <figcaption data-project-caption>Pontos de coleta transformam pequenas doações em uma grande mobilização pela inclusão.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              O PotiTransforma une responsabilidade ambiental e solidariedade. O projeto mobiliza escolas, famílias, empresas e comunidades para arrecadar tampinhas de garrafas PET e convertê-las em cadeiras de rodas ou de banho destinadas a pessoas que precisam de mais mobilidade, segurança e autonomia.
+            </p>
+
+            <h3>Uma meta que todos podem ajudar a alcançar</h3>
+            <p>
+              A cada 300 kg de tampinhas arrecadadas, uma cadeira de rodas ou de banho é doada. A meta torna o impacto fácil de acompanhar: cada tampinha entregue aproxima o projeto de uma nova doação e mostra que pequenas atitudes, quando somadas, podem transformar vidas.
+            </p>
+
+            <h3>Da coleta à mobilização</h3>
+            <p>
+              Os pontos de entrega facilitam a participação da comunidade, enquanto ações de divulgação e momentos de separação ajudam a manter a campanha ativa. Além de ampliar a arrecadação, essas atividades incentivam o descarte responsável do plástico e fortalecem uma cultura de cuidado coletivo.
+            </p>
+
+            <h3>Impacto ambiental e inclusão</h3>
+            <p>
+              O projeto conecta duas necessidades importantes: reduzir o descarte inadequado de resíduos e apoiar pessoas que dependem de equipamentos de mobilidade ou banho. Assim, a reciclagem deixa de ser apenas uma prática ambiental e passa a representar dignidade, acessibilidade e qualidade de vida.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Principais impactos do PotiTransforma">
+              <li>300 kg por doação</li>
+              <li>Acessibilidade</li>
+              <li>Consciência ambiental</li>
+              <li>Mobilização comunitária</li>
+            </ul>
+          </article>
+
+          <section class="project-dialog-gallery" aria-labelledby="poti-transforma-gallery-title">
+            <p class="project-dialog-kicker">// REGISTROS_DO_PROJETO</p>
+            <h3 id="poti-transforma-gallery-title">Galeria do projeto</h3>
+
+            <div class="project-gallery-grid">
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/poti-transforma/pontos-de-coleta.jpg"
+                data-project-gallery-fit="cover"
+                data-project-gallery-alt="Recipientes cheios de tampinhas arrecadadas pela campanha Tampinha da Inclusão"
+                data-project-gallery-caption="Pontos de coleta transformam pequenas doações em uma grande mobilização pela inclusão."
+              >
+                <img data-src="assets/projects/poti-transforma/pontos-de-coleta.jpg" alt="Recipientes cheios de tampinhas arrecadadas pela campanha Tampinha da Inclusão" loading="lazy" decoding="async">
+                <span>Pontos de coleta</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/poti-transforma/separacao-de-tampinhas.jpg"
+                data-project-gallery-fit="cover"
+                data-project-gallery-alt="Voluntários reunidos para separar tampinhas plásticas arrecadadas"
+                data-project-gallery-caption="A separação das tampinhas reúne voluntários e fortalece o cuidado coletivo."
+              >
+                <img data-src="assets/projects/poti-transforma/separacao-de-tampinhas.jpg" alt="Voluntários reunidos para separar tampinhas plásticas arrecadadas" loading="lazy" decoding="async">
+                <span>Mobilização e separação</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/poti-transforma/tampinha-da-inclusao.png"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Identidade visual da campanha Tampinha da Inclusão"
+                data-project-gallery-caption="Tampinha da Inclusão — sua doação transforma vidas."
+              >
+                <img data-src="assets/projects/poti-transforma/tampinha-da-inclusao.png" alt="Identidade visual da campanha Tampinha da Inclusão" loading="lazy" decoding="async">
+                <span>Tampinha da Inclusão</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO PROJETO — POT1BATNEWS
+  ========================================================== -->
+  <dialog class="project-dialog project-dialog-compact" id="potibat-news-dialog" aria-labelledby="potibat-news-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <img src="assets/projects/potibatnews.png" alt="" class="project-dialog-logo">
+        <div>
+          <p class="project-dialog-kicker">// PROJETO_DE_COMUNICAÇÃO</p>
+          <h2 id="potibat-news-title">Pot1BatNews</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do Pot1BatNews">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured project-dialog-cover-only">
+          <img
+            data-project-featured
+            data-project-fit="contain"
+            data-src="assets/projects/potibatnews.png"
+            alt="Capa oficial do projeto Pot1BatNews"
+            decoding="async"
+          >
+          <figcaption data-project-caption>Pot1BatNews — informação para aproximar mais pessoas da robótica e da cultura FIRST.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              O Pot1BatNews é a iniciativa de comunicação e divulgação científica da equipe. O projeto nasceu para reduzir a distância entre o público e o universo da FIRST, apresentando a robótica educacional de maneira clara, interessante e acessível.
+            </p>
+
+            <h3>Informação que aproxima</h3>
+            <p>
+              Por meio de conteúdos explicativos, registros e notícias, o projeto traduz conceitos que muitas vezes parecem técnicos ou distantes. A proposta é mostrar como funcionam as competições, os projetos sociais, o desenvolvimento dos robôs e as oportunidades de aprendizagem criadas pela robótica.
+            </p>
+
+            <h3>Visibilidade para novas possibilidades</h3>
+            <p>
+              Ao compartilhar histórias, desafios e conquistas, o Pot1BatNews ajuda estudantes, famílias e comunidades a conhecerem caminhos ligados à ciência, tecnologia, engenharia, artes e matemática. Quanto mais pessoas entendem esse universo, maior é a possibilidade de participação e transformação social.
+            </p>
+
+            <h3>Comunicação também é STEAM</h3>
+            <p>
+              Produzir informação exige pesquisa, organização, escrita, criatividade e responsabilidade. Dessa forma, o projeto também desenvolve protagonismo estudantil e mostra que uma equipe de robótica precisa de diferentes talentos para ampliar seu impacto dentro e fora da arena.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Principais características do Pot1BatNews">
+              <li>Divulgação científica</li>
+              <li>Conteúdo acessível</li>
+              <li>Protagonismo estudantil</li>
+              <li>Cultura FIRST</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO PROJETO — BAT SORRISO
+  ========================================================== -->
+  <dialog class="project-dialog" id="bat-sorriso-dialog" aria-labelledby="bat-sorriso-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <img src="assets/projects/batsorriso.png" alt="" class="project-dialog-logo">
+        <div>
+          <p class="project-dialog-kicker">// PROJETO_DE_IMPACTO</p>
+          <h2 id="bat-sorriso-title">BatSorriso</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do BatSorriso">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured">
+          <img
+            data-project-featured
+            data-project-fit="cover"
+            data-src="assets/projects/batsorriso.png"
+            alt="Capa oficial do projeto BatSorriso"
+            decoding="async"
+          >
+          <figcaption data-project-caption>BatSorriso — tecnologia, acolhimento e alegria em cada encontro.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              O BatSorriso é uma iniciativa social da Potibat que conecta robótica, jogos e convivência a ações de acolhimento com crianças em tratamento oncológico e jovens com TEA no Rio Grande do Norte. Em cada encontro, a tecnologia se torna uma linguagem de aproximação, descoberta e alegria.
+            </p>
+
+            <h3>Brincar também é construir</h3>
+            <p>
+              Peças de montagem, jogos educativos e desafios simples convidam cada participante a explorar ideias no próprio ritmo. As atividades estimulam criatividade, raciocínio, coordenação e comunicação sem perder o mais importante: a liberdade de brincar, escolher e compartilhar o que foi criado.
+            </p>
+
+            <h3>Inclusão com escuta e presença</h3>
+            <p>
+              Os integrantes da Potibat conduzem as experiências com atenção às necessidades, aos interesses e ao tempo de cada pessoa. Em vez de uma oficina rígida, o BatSorriso cria um ambiente flexível e acolhedor, no qual pequenas conquistas são reconhecidas e a participação acontece de forma leve.
+            </p>
+            <p>
+              O impacto também alcança quem integra a equipe. Ao compartilhar conhecimento com cuidado e empatia, os estudantes entendem que a engenharia pode ir além das competições e servir como ferramenta de inclusão, vínculo e transformação social.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Principais características do projeto">
+              <li>Aprendizado lúdico</li>
+              <li>Atividades adaptáveis</li>
+              <li>Convivência e inclusão</li>
+              <li>Empatia em ação</li>
+            </ul>
+          </article>
+
+          <section class="project-dialog-gallery" aria-labelledby="bat-sorriso-gallery-title">
+            <p class="project-dialog-kicker">// REGISTROS_DA_AÇÃO</p>
+            <h3 id="bat-sorriso-gallery-title">Galeria do projeto</h3>
+
+            <div class="project-gallery-grid">
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sorriso/criacao-com-lego.jpg"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Integrante da equipe acompanha uma criança durante uma atividade com peças de construção"
+                data-project-gallery-caption="Peças de construção abrem espaço para escolhas, criatividade e novas descobertas."
+              >
+                <img data-src="assets/projects/bat-sorriso/criacao-com-lego.jpg" alt="Integrante da equipe acompanha uma criança durante uma atividade com peças de construção" loading="lazy" decoding="async">
+                <span>Criar e descobrir</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sorriso/jogo-educativo.jpg"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Integrante da equipe e criança participam de um jogo educativo"
+                data-project-gallery-caption="Jogos educativos tornam a aprendizagem leve, interativa e compartilhada."
+              >
+                <img data-src="assets/projects/bat-sorriso/jogo-educativo.jpg" alt="Integrante da equipe e criança participam de um jogo educativo" loading="lazy" decoding="async">
+                <span>Aprender brincando</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sorriso/equipe-em-atividade.jpg"
+                data-project-gallery-fit="cover"
+                data-project-gallery-alt="Integrantes da equipe e crianças reunidos em uma atividade do BatSorriso"
+                data-project-gallery-caption="O BatSorriso transforma conhecimento, convivência e brincadeira em momentos de conexão."
+              >
+                <img data-src="assets/projects/bat-sorriso/equipe-em-atividade.jpg" alt="Integrantes da equipe e crianças reunidos em uma atividade do BatSorriso" loading="lazy" decoding="async">
+                <span>Conexão e acolhimento</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO PROJETO — SENIORS TRAINEE
+  ========================================================== -->
+  <dialog class="project-dialog" id="seniors-trainee-dialog" aria-labelledby="seniors-trainee-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <img src="assets/projects/seniors-trainee.png" alt="" class="project-dialog-logo">
+        <div>
+          <p class="project-dialog-kicker">// PROJETO_DE_IMPACTO</p>
+          <h2 id="seniors-trainee-title">Seniors Trainee</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do Seniors Trainee">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured">
+          <img
+            data-project-featured
+            data-project-fit="cover"
+            data-src="assets/projects/seniors-trainee.png"
+            alt="Capa oficial do projeto Seniors Trainee"
+            decoding="async"
+          >
+          <figcaption data-project-caption>Seniors Trainee — formação prática para transformar curiosidade em experiência.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              O Seniors Trainee é um programa de formação e mentoria que aproxima jovens da rotina de desenvolvimento de robôs. Com acompanhamento próximo, os participantes percorrem etapas de construção, programação, estratégia e testes enquanto aprendem a transformar ideias em soluções que funcionam na prática.
+            </p>
+
+            <h3>Da curiosidade à prática</h3>
+            <p>
+              Os encontros colocam os estudantes diante de desafios reais: compreender missões, montar mecanismos, observar o comportamento do robô, programar movimentos e ajustar cada detalhe após os testes. O erro faz parte do processo e se transforma em oportunidade para investigar, comparar possibilidades e melhorar o projeto.
+            </p>
+
+            <h3>Mentoria que multiplica conhecimento</h3>
+            <p>
+              Educadores e participantes mais experientes orientam sem entregar respostas prontas. Perguntas, demonstrações e conversas ajudam cada jovem a desenvolver autonomia, raciocínio e confiança para tomar decisões em conjunto com a equipe.
+            </p>
+            <p>
+              Ao integrar habilidades técnicas e socioemocionais, o Seniors Trainee fortalece comunicação, responsabilidade, colaboração e liderança. A experiência prepara os participantes para assumir novos desafios dentro de projetos e equipes de robótica, levando adiante o conhecimento que receberam.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Principais características do projeto">
+              <li>Mentoria técnica</li>
+              <li>Aprendizagem prática</li>
+              <li>Trabalho em equipe</li>
+              <li>Novas lideranças</li>
+            </ul>
+          </article>
+
+          <section class="project-dialog-gallery" aria-labelledby="seniors-trainee-gallery-title">
+            <p class="project-dialog-kicker">// REGISTROS_DA_FORMAÇÃO</p>
+            <h3 id="seniors-trainee-gallery-title">Galeria do projeto</h3>
+
+            <div class="project-gallery-grid">
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/seniors-trainee/orientacao-no-desafio.jpg"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Educador orienta estudante diante da mesa de desafios de robótica"
+                data-project-gallery-caption="A orientação aproxima conceitos técnicos das decisões tomadas durante o desafio."
+              >
+                <img data-src="assets/projects/seniors-trainee/orientacao-no-desafio.jpg" alt="Educador orienta estudante diante da mesa de desafios de robótica" loading="lazy" decoding="async">
+                <span>Orientação no desafio</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/seniors-trainee/ajuste-do-robo.jpg"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Estudantes e educador analisam um robô sobre a mesa de competição"
+                data-project-gallery-caption="Análise conjunta do robô antes de uma nova rodada de testes."
+              >
+                <img data-src="assets/projects/seniors-trainee/ajuste-do-robo.jpg" alt="Estudantes e educador analisam um robô sobre a mesa de competição" loading="lazy" decoding="async">
+                <span>Ajuste do robô</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/seniors-trainee/testes-em-equipe.jpg"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Estudantes testam robôs com acompanhamento de um educador"
+                data-project-gallery-caption="Testar, observar e corrigir juntos faz parte da evolução de cada solução."
+              >
+                <img data-src="assets/projects/seniors-trainee/testes-em-equipe.jpg" alt="Estudantes testam robôs com acompanhamento de um educador" loading="lazy" decoding="async">
+                <span>Testes em equipe</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/seniors-trainee/programacao-colaborativa.jpg"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Dois estudantes trabalham juntos diante de um computador"
+                data-project-gallery-caption="A programação colaborativa transforma estratégia em comandos para o robô."
+              >
+                <img data-src="assets/projects/seniors-trainee/programacao-colaborativa.jpg" alt="Dois estudantes trabalham juntos diante de um computador" loading="lazy" decoding="async">
+                <span>Programação colaborativa</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/seniors-trainee/planejamento-digital.jpg"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Estudantes analisam materiais de planejamento em um computador"
+                data-project-gallery-caption="Planejamento e organização também fazem parte da construção de um projeto."
+              >
+                <img data-src="assets/projects/seniors-trainee/planejamento-digital.jpg" alt="Estudantes analisam materiais de planejamento em um computador" loading="lazy" decoding="async">
+                <span>Planejamento digital</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/seniors-trainee/testes-na-mesa.jpg"
+                data-project-gallery-fit="contain"
+                data-project-gallery-alt="Estudantes acompanham o funcionamento de um robô na mesa de desafios"
+                data-project-gallery-caption="A prática na mesa revela o que funciona e o que ainda pode ser aperfeiçoado."
+              >
+                <img data-src="assets/projects/seniors-trainee/testes-na-mesa.jpg" alt="Estudantes acompanham o funcionamento de um robô na mesa de desafios" loading="lazy" decoding="async">
+                <span>Validação na mesa</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO PROJETO — BAT SERTÃO
+  ========================================================== -->
+  <dialog class="project-dialog" id="bat-sertao-dialog" aria-labelledby="bat-sertao-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <img src="assets/projects/batsertao.png" alt="" class="project-dialog-logo">
+        <div>
+          <p class="project-dialog-kicker">// PROJETO_DE_IMPACTO</p>
+          <h2 id="bat-sertao-title">BAT Sertão</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do BAT Sertão">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured">
+          <img
+            data-project-featured
+            data-src="assets/projects/bat-sertao/oficina.png"
+            alt="Estudantes participando da oficina de construção de foguetes do BAT Sertão"
+            decoding="async"
+          >
+          <figcaption data-project-caption>Estudantes transformam materiais acessíveis em protótipos durante a oficina.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              O BAT Sertão é uma iniciativa de extensão da Potibat que aproxima estudantes de escolas públicas e comunidades do interior do Rio Grande do Norte da ciência e da tecnologia por meio de experiências práticas, acessíveis e conectadas ao cotidiano.
+            </p>
+
+            <h3>Da curiosidade ao lançamento</h3>
+            <p>
+              Por meio de oficinas de robótica e astronáutica — como a jornada de foguetes registrada nesta galeria — os participantes deixam de ser apenas espectadores. Eles exploram conceitos de física, pressão, aerodinâmica, projeto e segurança enquanto planejam e constroem protótipos com garrafas PET e outros materiais de fácil acesso.
+            </p>
+            <p>
+              Cada grupo desenha, monta, personaliza e testa sua própria solução. Da criação do cone e das aletas até a preparação do lançador, o processo incentiva a formulação de hipóteses, a experimentação e a melhoria contínua. O lançamento final transforma o conteúdo estudado em uma experiência concreta e memorável.
+            </p>
+
+            <h3>Conhecimento construído em equipe</h3>
+            <p>
+              Integrantes e mentores da Potibat acompanham cada etapa de forma colaborativa, valorizando as ideias dos estudantes e ajudando a transformar dúvidas em descobertas. Além do aprendizado técnico, o BAT Sertão estimula criatividade, comunicação, trabalho em equipe, protagonismo estudantil e consciência sobre o reaproveitamento de materiais.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Principais características do projeto">
+              <li>Aprendizagem prática</li>
+              <li>Astronáutica acessível</li>
+              <li>Reutilização criativa</li>
+              <li>Protagonismo estudantil</li>
+            </ul>
+          </article>
+
+          <section class="project-dialog-gallery" aria-labelledby="bat-sertao-gallery-title">
+            <p class="project-dialog-kicker">// REGISTROS_DA_AÇÃO</p>
+            <h3 id="bat-sertao-gallery-title">Galeria do projeto</h3>
+
+            <div class="project-gallery-grid">
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sertao/apresentacao.png"
+                data-project-gallery-alt="Apresentação do BAT Sertão para estudantes"
+                data-project-gallery-caption="Apresentação da atividade e dos conceitos que seriam explorados."
+              >
+                <img data-src="assets/projects/bat-sertao/apresentacao.png" alt="Apresentação do BAT Sertão para estudantes" loading="lazy" decoding="async">
+                <span>Apresentação da atividade</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sertao/oficina.png"
+                data-project-gallery-alt="Estudantes construindo foguetes com garrafas PET"
+                data-project-gallery-caption="Construção dos protótipos com orientação dos integrantes da Potibat."
+              >
+                <img data-src="assets/projects/bat-sertao/oficina.png" alt="Estudantes construindo foguetes com garrafas PET" loading="lazy" decoding="async">
+                <span>Construção dos protótipos</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sertao/foguete-personalizado.png"
+                data-project-gallery-alt="Foguete personalizado por um participante da oficina"
+                data-project-gallery-caption="Cada participante pôde personalizar e dar identidade ao próprio foguete."
+              >
+                <img data-src="assets/projects/bat-sertao/foguete-personalizado.png" alt="Foguete personalizado por um participante da oficina" loading="lazy" decoding="async">
+                <span>Criação dos estudantes</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sertao/foguete-lancador.png"
+                data-project-gallery-alt="Foguete de garrafa PET posicionado no lançador"
+                data-project-gallery-caption="Protótipo posicionado no lançador para a etapa de testes."
+              >
+                <img data-src="assets/projects/bat-sertao/foguete-lancador.png" alt="Foguete de garrafa PET posicionado no lançador" loading="lazy" decoding="async">
+                <span>Preparação para os testes</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sertao/lancamento.png"
+                data-project-gallery-alt="Participantes preparando o lançamento de um foguete"
+                data-project-gallery-caption="Mentores e estudantes trabalham juntos na preparação do lançamento."
+              >
+                <img data-src="assets/projects/bat-sertao/lancamento.png" alt="Participantes preparando o lançamento de um foguete" loading="lazy" decoding="async">
+                <span>Momento do lançamento</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/bat-sertao/encerramento.png"
+                data-project-gallery-alt="Equipe e comunidade escolar reunidas no encerramento da ação"
+                data-project-gallery-caption="Encerramento da ação ao lado da comunidade escolar."
+              >
+                <img data-src="assets/projects/bat-sertao/encerramento.png" alt="Equipe e comunidade escolar reunidas no encerramento da ação" loading="lazy" decoding="async">
+                <span>Encerramento da ação</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       DETALHES DO PROJETO — EDUCATRIP
+  ========================================================== -->
+  <dialog class="project-dialog" id="educatrip-dialog" aria-labelledby="educatrip-title">
+    <div class="project-dialog-shell">
+      <header class="project-dialog-header">
+        <img src="assets/projects/educatrip.png" alt="" class="project-dialog-logo">
+        <div>
+          <p class="project-dialog-kicker">// PROJETO_DE_IMPACTO</p>
+          <h2 id="educatrip-title">EducaTrip</h2>
+        </div>
+        <button type="button" class="project-dialog-close" data-close-project aria-label="Fechar detalhes do EducaTrip">×</button>
+      </header>
+
+      <div class="project-dialog-scroll">
+        <figure class="project-dialog-featured">
+          <img
+            data-project-featured
+            data-src="assets/projects/educatrip/oficina-robotica.jpg"
+            alt="Crianças e integrantes da Potibat reunidos em uma oficina de robótica do EducaTrip"
+            decoding="async"
+          >
+          <figcaption data-project-caption>Rodas de criação aproximam diferentes idades da robótica de forma livre e acessível.</figcaption>
+        </figure>
+
+        <div class="project-dialog-body">
+          <article class="project-dialog-copy">
+            <p class="project-dialog-intro">
+              O EducaTrip é uma iniciativa de impacto da Potibat que leva experiências acessíveis de ciência, tecnologia e robótica a escolas públicas e comunidades com pouco acesso a atividades STEAM. Em cada ação, crianças, jovens e famílias encontram um espaço aberto para experimentar, criar e aprender fazendo.
+            </p>
+
+            <h3>Tecnologia que chega perto</h3>
+            <p>
+              Com peças de construção, desafios de montagem e atividades lúdicas, os participantes exploram criatividade, lógica, coordenação, resolução de problemas e trabalho em equipe. A robótica deixa de ser algo distante e passa a caber nas mãos de cada criança.
+            </p>
+
+            <h3>Aprender fazendo, construir em conjunto</h3>
+            <p>
+              Os integrantes da Potibat atuam como facilitadores: acolhem perguntas, apresentam possibilidades e acompanham cada descoberta sem tirar o protagonismo dos participantes. O processo valoriza a curiosidade, a experimentação e as diferentes formas de aprender.
+            </p>
+            <p>
+              Mais do que uma oficina pontual, o EducaTrip cria encontros entre equipe, comunidade e instituições locais. Ao colocar o conhecimento em movimento, o projeto amplia referências, fortalece vínculos e mostra que ciência e tecnologia também pertencem a quem ainda teve poucas oportunidades de acessá-las.
+            </p>
+
+            <ul class="project-dialog-highlights" aria-label="Principais características do projeto">
+              <li>Robótica acessível</li>
+              <li>Aprendizagem pelo fazer</li>
+              <li>Criatividade e lógica</li>
+              <li>Aproximação comunitária</li>
+            </ul>
+          </article>
+
+          <section class="project-dialog-gallery" aria-labelledby="educatrip-gallery-title">
+            <p class="project-dialog-kicker">// REGISTROS_DA_AÇÃO</p>
+            <h3 id="educatrip-gallery-title">Galeria do projeto</h3>
+
+            <div class="project-gallery-grid">
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/educatrip/abertura-comunidade.jpg"
+                data-project-gallery-alt="Equipe e comunidade reunidas na abertura de uma ação do EducaTrip"
+                data-project-gallery-caption="Equipe, instituições e comunidade reunidas na abertura da ação."
+              >
+                <img data-src="assets/projects/educatrip/abertura-comunidade.jpg" alt="Equipe e comunidade reunidas na abertura de uma ação do EducaTrip" loading="lazy" decoding="async">
+                <span>Abertura da ação</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/educatrip/equipe-potibat.jpg"
+                data-project-gallery-alt="Integrantes da Potibat durante a programação do EducaTrip"
+                data-project-gallery-caption="Integrantes da Potibat acompanham a programação e se preparam para as atividades."
+              >
+                <img data-src="assets/projects/educatrip/equipe-potibat.jpg" alt="Integrantes da Potibat durante a programação do EducaTrip" loading="lazy" decoding="async">
+                <span>Equipe em ação</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/educatrip/atividade-criancas.jpg"
+                data-project-gallery-alt="Crianças e integrante da Potibat explorando peças de construção"
+                data-project-gallery-caption="Crianças exploram peças e transformam ideias em pequenas construções."
+              >
+                <img data-src="assets/projects/educatrip/atividade-criancas.jpg" alt="Crianças e integrante da Potibat explorando peças de construção" loading="lazy" decoding="async">
+                <span>Ideias em construção</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/educatrip/integrantes-oficina.jpg"
+                data-project-gallery-alt="Integrantes das equipes reunidos no espaço de criação do EducaTrip"
+                data-project-gallery-caption="Integrantes das equipes reunidos no espaço de criação do EducaTrip."
+              >
+                <img data-src="assets/projects/educatrip/integrantes-oficina.jpg" alt="Integrantes das equipes reunidos no espaço de criação do EducaTrip" loading="lazy" decoding="async">
+                <span>Integração entre equipes</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/educatrip/registro-comunidade.jpg"
+                data-project-gallery-alt="Participantes e comunidade reunidos em uma ação do EducaTrip"
+                data-project-gallery-caption="Registro coletivo com participantes, equipe e comunidade ao final do encontro."
+              >
+                <img data-src="assets/projects/educatrip/registro-comunidade.jpg" alt="Participantes e comunidade reunidos em uma ação do EducaTrip" loading="lazy" decoding="async">
+                <span>Encontro com a comunidade</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/educatrip/oficina-robotica.jpg"
+                data-project-gallery-alt="Crianças e integrantes da Potibat reunidos em uma oficina de robótica"
+                data-project-gallery-caption="Rodas de criação aproximam diferentes idades da robótica de forma livre e acessível."
+              >
+                <img data-src="assets/projects/educatrip/oficina-robotica.jpg" alt="Crianças e integrantes da Potibat reunidos em uma oficina de robótica" loading="lazy" decoding="async">
+                <span>Oficina de robótica</span>
+              </button>
+
+              <button
+                type="button"
+                class="project-gallery-item"
+                data-project-gallery-src="assets/projects/educatrip/mentoria-infantil.jpg"
+                data-project-gallery-alt="Integrante da Potibat orientando uma criança durante uma atividade"
+                data-project-gallery-caption="O acompanhamento próximo respeita o tempo, a curiosidade e as descobertas de cada criança."
+              >
+                <img data-src="assets/projects/educatrip/mentoria-infantil.jpg" alt="Integrante da Potibat orientando uma criança durante uma atividade" loading="lazy" decoding="async">
+                <span>Descoberta acompanhada</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       RODAPÉ
+  ========================================================== -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-inner">
+
+      <div class="footer-brand">
+        <span class="logo-number">9048</span>
+        <span class="logo-name">POTIBAT</span>
+        <p>Equipe de robótica FIRST Robotics Competition.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/frcteam9048/">Instagram</a></li>
+          <li>São gonçalo do Amarante, Rio Grande do Norte — Brasil</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Redes Sociais</h4>
+        <!-- Substitua os "#" pelos links reais das redes sociais -->
+        <ul class="social-list">
+          <li><a href="https://www.instagram.com/frcteam9048/" aria-label="Instagram da equipe">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@sesipotibat" aria-label="YouTube da equipe">YouTube</a></li>
+          <li><a href="#" aria-label="TikTok da equipe">TikTok</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#sobre">Sobre a Equipe</a></li>
+          <li><a href="#robos">Nossos Robôs</a></li>
+          <li><a href="#patrocinadores">Patrocinadores</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="current-year"></span> FRC 9048 Potibat. Todos os direitos reservados.</p>
+      <p class="footer-mono">BUILT_WITH_GRACIOUS_PROFESSIONALISM // FIRST</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="script.js?v=20260826-collection-points"></script>
+</body>
+</html>
