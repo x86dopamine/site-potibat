@@ -1617,8 +1617,21 @@ button:focus-visible {
 ------------------------------------------------------------- */
 .sponsor-showcase {
   display: grid;
-  gap: 22px;
+  gap: 30px;
   margin-bottom: 44px;
+}
+
+.sponsor-tier {
+  display: grid;
+  gap: 12px;
+}
+
+.sponsor-tier-label {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .sponsor-grid {
@@ -1641,12 +1654,6 @@ button:focus-visible {
   padding: clamp(14px, 2.5vw, 24px);
 }
 
-.sponsor-grid-standard > .sponsor-logo:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc((100% - 16px) / 2);
-}
-
 .sponsor-logo {
   display: flex;
   align-items: center;
@@ -1655,9 +1662,9 @@ button:focus-visible {
   padding: 20px;
   overflow: hidden;
   color: var(--color-text-faint);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   transition:
@@ -1688,6 +1695,16 @@ button:focus-visible {
   aspect-ratio: 1;
   object-fit: cover;
   clip-path: circle(49% at 50% 50%);
+}
+
+.sponsor-logo-atlantica img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 6px;
+  background: #fff;
+  border-radius: 10px;
 }
 
 .sponsor-logo:hover { color: var(--color-text); transform: translateY(-3px) scale(1.02); }
@@ -1739,12 +1756,8 @@ button:focus-visible {
   .about-grid { grid-template-columns: 1fr 1fr; align-items: start; }
   .impact-grid { grid-template-columns: repeat(3, 1fr); }
   .robots-grid { grid-template-columns: repeat(3, 1fr); }
-  .sponsor-grid-standard { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .sponsor-grid-standard > .sponsor-logo:last-child:nth-child(odd) {
-    grid-column: auto;
-    justify-self: stretch;
-    width: auto;
-  }
+  .sponsor-grid-standard { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sponsor-grid-standard .sponsor-logo { aspect-ratio: 16 / 10; }
   .footer-inner { grid-template-columns: 2fr repeat(3, 1fr); }
 }
 
@@ -1789,3 +1802,4 @@ button:focus-visible {
   .hero-video-stage { display: block; }
   .hero-video { transition-duration: 1400ms !important; }
 }
+
