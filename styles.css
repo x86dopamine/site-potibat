@@ -1223,44 +1223,9 @@ button:focus-visible {
   box-shadow: 0 24px 58px rgba(0, 0, 0, 0.38);
 }
 
-.collection-map-modes {
-  position: relative;
-  z-index: 610;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px;
-  background: rgba(11, 11, 13, 0.96);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.collection-map-modes button {
-  min-height: 38px;
-  padding: 8px 13px;
-  color: var(--color-text-muted);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-  transition: color var(--transition), border-color var(--transition), background var(--transition);
-}
-
-.collection-map-modes button:hover,
-.collection-map-modes button[aria-pressed="true"] {
-  color: var(--color-text);
-  background: rgba(228, 32, 46, 0.12);
-  border-color: rgba(228, 32, 46, 0.62);
-}
-
-.collection-map-modes button:focus-visible,
 .regional-team-card a:focus-visible,
 .regional-impact-source:focus-visible,
-.regional-team-map-button:focus-visible,
-.regional-impact-stat button:focus-visible {
+.regional-team-map-button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
@@ -1356,26 +1321,32 @@ button:focus-visible {
 .collection-map-marker {
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: 46px;
+  height: 46px;
   overflow: hidden;
-  background-color: #fff;
-  background-repeat: no-repeat;
-  border: 2px solid var(--color-red);
+  background-color: #0b0b0d;
+  border: 2px solid #f5f5f1;
   border-radius: 50%;
   box-shadow: 0 0 0 6px rgba(228, 32, 46, 0.18), 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
-.collection-map-marker--sesi {
-  background-image: url("assets/sesi-escola.png");
-  background-position: center 46%;
-  background-size: 92px 92px;
+.collection-map-marker img {
+  display: block;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #f5f5f1;
+  border-radius: 50%;
 }
 
-.collection-map-marker--inclusao {
-  background-image: url("assets/projects/poti-transforma/tampinha-da-inclusao.png");
-  background-position: center;
-  background-size: 92px auto;
+.collection-map-shell.is-regional-overview .collection-map-marker {
+  transform: scale(0.52);
+  box-shadow: 0 0 0 2px rgba(228, 32, 46, 0.24), 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.collection-map-shell.is-regional-overview .regional-representative-marker {
+  transform: scale(0.82);
 }
 
 .regional-representative-marker {
@@ -1533,8 +1504,8 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 13px;
-  width: min(440px, calc(100% - 72px));
-  max-width: 440px;
+  width: min(480px, calc(100% - 28px));
+  max-width: 480px;
   padding: 10px 12px;
   color: var(--color-text);
   background: rgba(11, 11, 13, 0.93);
@@ -1546,8 +1517,6 @@ button:focus-visible {
   line-height: 1.35;
   text-transform: uppercase;
 }
-
-.representative-map-legend[hidden] { display: none; }
 
 .representative-map-legend span {
   display: inline-flex;
@@ -1565,18 +1534,17 @@ button:focus-visible {
 }
 
 .regional-map-swatch--north { background: #49bfe8; }
+.regional-map-swatch--northeast { background: #e4202e; }
 .regional-map-swatch--south { background: #edae48; }
 .regional-map-swatch--southeast { background: #ed5a70; }
-.regional-map-swatch--impact { background: #e4202e; }
-
-.collection-map-shell.is-regional-view .regional-map-legend-impact,
-.collection-map-shell.is-impact-view .representative-map-legend span:not(.regional-map-legend-impact) {
-  display: none;
-}
-
-.collection-map-shell.is-impact-view .regional-map-legend {
-  width: min(280px, calc(100% - 72px));
-  max-width: 280px;
+.regional-map-point-key {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  background: #111114;
+  border: 2px solid #f5f5f1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(228, 32, 46, 0.55);
 }
 
 .regional-network {
@@ -1762,6 +1730,13 @@ button:focus-visible {
   border-radius: 6px;
 }
 
+.regional-impact--featured {
+  margin-top: clamp(24px, 4vw, 42px);
+  grid-template-columns: minmax(0, 1.3fr) minmax(190px, 0.7fr);
+  gap: clamp(22px, 4vw, 48px);
+  border-left: 4px solid var(--color-red);
+}
+
 .regional-impact-copy { max-width: 700px; }
 
 .regional-impact-copy .eyebrow { margin-bottom: 10px; }
@@ -1774,11 +1749,11 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-.regional-impact-copy > p:last-child {
+.regional-impact-copy > p:not(.eyebrow) {
   max-width: 57ch;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  line-height: 1.65;
+  color: var(--color-text);
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  line-height: 1.6;
 }
 
 .regional-impact-source {
@@ -1816,7 +1791,7 @@ button:focus-visible {
 }
 
 .regional-impact-stat strong {
-  color: var(--color-text);
+  color: var(--color-red);
   font-family: var(--font-display);
   font-size: clamp(3rem, 6vw, 4.5rem);
   font-weight: 700;
@@ -1828,26 +1803,6 @@ button:focus-visible {
   margin-top: 4px;
   color: var(--color-text-muted);
   font-size: 0.78rem;
-}
-
-.regional-impact-stat button {
-  margin-top: 14px;
-  padding: 8px 11px;
-  color: var(--color-text);
-  background: rgba(228, 32, 46, 0.15);
-  border: 1px solid rgba(228, 32, 46, 0.64);
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: background var(--transition), transform var(--transition);
-}
-
-.regional-impact-stat button:hover {
-  background: rgba(228, 32, 46, 0.28);
-  transform: translateY(-1px);
 }
 
 .collection-points {
@@ -2023,6 +1978,12 @@ button:focus-visible {
   .regional-impact {
     grid-template-columns: minmax(0, 1.2fr) minmax(190px, 0.8fr);
     gap: 30px;
+  }
+}
+
+@media (max-width: 899px) {
+  .regional-impact--featured {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
