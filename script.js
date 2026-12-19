@@ -954,6 +954,7 @@ document.addEventListener('DOMContentLoaded', () => {
       Sudeste: '#ed5a70',
     };
     let collectionMap = null;
+    let founderMapMarker = null;
     let representativeRegionLayer = null;
     let representativeRegionRequest = null;
     let hasMapFocus = false;
@@ -1050,7 +1051,10 @@ document.addEventListener('DOMContentLoaded', () => {
           }).filter(Boolean);
 
           const loadedRegions = new Set(features.map((feature) => feature.properties.regionName));
-          if (['Norte', 'Nordeste', 'Sul', 'Sudeste'].some((region) => !loadedRegions.has(region))) {
+          if (
+            features.length !== Object.keys(representativeStatesByCode).length ||
+            ['Norte', 'Nordeste', 'Sul', 'Sudeste'].some((region) => !loadedRegions.has(region))
+          ) {
             throw new Error('A malha não retornou todas as regiões esperadas.');
           }
 
@@ -1077,6 +1081,15 @@ document.addEventListener('DOMContentLoaded', () => {
           );
 
           representativeRegionLayer.addTo(collectionMap);
+          const northeastFeatures = features.filter((feature) => feature.properties.regionName === 'Nordeste');
+          if (northeastFeatures.length) {
+            const northeastBounds = window.L.geoJSON({
+              type: 'FeatureCollection',
+              features: northeastFeatures,
+            }).getBounds();
+            founderMapMarker?.setLatLng(northeastBounds.getCenter());
+          }
+
           regionalRepresentatives.forEach((representative) => {
             const regionFeatures = features.filter(
               (feature) => feature.properties.regionName === representative.region
@@ -1132,10 +1145,9 @@ document.addEventListener('DOMContentLoaded', () => {
       collectionPoints.forEach((point) => {
         const markerType = point.markerType === 'sesi' ? 'sesi' : 'inclusao';
         const markerLabel = `Ponto de coleta ${point.name}, POTIBAT equipe 9048`;
-        const potibatLogo = regionalTeamLogoSources['potibat-9048'];
         const markerIcon = window.L.divIcon({
           className: '',
-          html: `<span class="collection-map-marker collection-map-marker--${markerType}" role="img" aria-label="${markerLabel}"><img src="${potibatLogo || ''}" alt=""></span>`,
+          html: `<span class="collection-map-marker collection-map-marker--${markerType}" role="img" aria-label="${markerLabel}"><img src="assets/logo-potibat.png" alt=""></span>`,
           iconSize: [48, 48],
           iconAnchor: [24, 24],
           popupAnchor: [0, -26],
@@ -1181,6 +1193,31 @@ document.addEventListener('DOMContentLoaded', () => {
         ).addTo(collectionMap);
 
         representativeMarkers.set(representative.id, representativeMarker);
+      });
+
+      const founderIcon = window.L.divIcon({
+        className: '',
+        html: '<span class="founder-map-marker" role="img" aria-label="POTIBAT equipe 9048, equipe fundadora do projeto"><img src="assets/logo-potibat.png" alt=""></span>',
+        iconSize: [96, 96],
+        iconAnchor: [48, 48],
+        popupAnchor: [0, -48],
+      });
+      founderMapMarker = window.L.marker([-8.4, -41], {
+        icon: founderIcon,
+        title: 'Equipe fundadora do projeto POTIBAT #9048. Clique para ver os pontos de coleta do RN.',
+        zIndexOffset: 900,
+      }).addTo(collectionMap);
+      founderMapMarker.on('click', () => {
+        hasMapFocus = true;
+        collectionRouteLayer?.remove();
+        collectionRouteLayer = null;
+        collectionRouteSummary.hidden = true;
+        collectionMap.fitBounds(pointBounds, {
+          padding: [42, 42],
+          maxZoom: 8,
+          animate: !prefersReducedMotion,
+        });
+        setCollectionStatus('Os pontos de coleta cadastrados no RN estão destacados no mapa.');
       });
 
       collectionMap.fitBounds(pointBounds, {
