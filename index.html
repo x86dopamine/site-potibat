@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=20261209-sponsor-grid">
+  <link rel="stylesheet" href="styles.css?v=20261219-regional-representatives">
 </head>
 <body>
 
@@ -480,11 +480,15 @@
           </div>
 
           <div class="collection-map-shell reveal">
+            <div class="collection-map-modes" role="group" aria-label="Camadas exibidas no mapa">
+              <button type="button" data-map-mode="collection" aria-pressed="true">Pontos de coleta</button>
+              <button type="button" data-map-mode="representatives" aria-pressed="false">Representantes regionais</button>
+            </div>
             <div
               id="collection-map"
               class="collection-map"
               role="region"
-              aria-label="Mapa com os pontos de coleta do Poti Transforma"
+              aria-label="Mapa com pontos de coleta e representantes oficiais do Poti Transforma"
             ></div>
             <div class="collection-map-fallback" data-collection-map-fallback>
               <span class="collection-loader" aria-hidden="true"></span>
@@ -493,6 +497,70 @@
             <div class="collection-route-summary" data-route-summary hidden></div>
           </div>
         </div>
+
+        <section class="regional-network" aria-labelledby="regional-network-title">
+          <div class="regional-network-heading">
+            <p class="eyebrow">// REDE_POTITRANSFORMA</p>
+            <h3 id="regional-network-title">Representantes oficiais por região</h3>
+            <p>Equipes parceiras que levam o PotiTransforma a diferentes regiões do Brasil.</p>
+          </div>
+
+          <div class="regional-network-grid">
+            <article class="regional-team-card regional-team-card--north">
+              <div class="regional-team-identity" aria-hidden="true">
+                <span class="regional-team-monogram">PT</span>
+                <span class="regional-team-mark">NORTE</span>
+              </div>
+              <div class="regional-team-copy">
+                <span class="regional-team-region">Norte · Belém/PA</span>
+                <h4>ParaTech</h4>
+                <div class="regional-team-programs">
+                  <a href="https://ftc-events.firstinspires.org/team/22978" target="_blank" rel="noopener noreferrer" aria-label="ParaTech FTC equipe 22978, informações oficiais da FIRST">
+                    <span>FTC</span><strong>#22978</strong>
+                  </a>
+                  <a href="https://frc-events.firstinspires.org/team/9302" target="_blank" rel="noopener noreferrer" aria-label="ParaTech FRC equipe 9302, informações oficiais da FIRST">
+                    <span>FRC</span><strong>#9302</strong>
+                  </a>
+                </div>
+              </div>
+              <button class="regional-team-map-button" type="button" data-select-representative="paratech-norte" aria-pressed="false">Ver no mapa</button>
+            </article>
+
+            <article class="regional-team-card regional-team-card--south">
+              <div class="regional-team-identity" aria-hidden="true">
+                <span class="regional-team-monogram">TB</span>
+                <span class="regional-team-mark">TRILHA</span>
+              </div>
+              <div class="regional-team-copy">
+                <span class="regional-team-region">Sul · Gravataí/RS</span>
+                <h4>The Brazilian Trail Blazers</h4>
+                <div class="regional-team-programs">
+                  <a href="https://frc-events.firstinspires.org/team/1772" target="_blank" rel="noopener noreferrer" aria-label="The Brazilian Trail Blazers equipe 1772, informações oficiais da FIRST">
+                    <span>FRC</span><strong>#1772</strong>
+                  </a>
+                </div>
+              </div>
+              <button class="regional-team-map-button" type="button" data-select-representative="trail-blazers-sul" aria-pressed="false">Ver no mapa</button>
+            </article>
+
+            <article class="regional-team-card regional-team-card--southeast">
+              <div class="regional-team-identity" aria-hidden="true">
+                <span class="regional-team-monogram">T</span>
+                <span class="regional-team-mark">TUCANUS</span>
+              </div>
+              <div class="regional-team-copy">
+                <span class="regional-team-region">Sudeste · Nova Friburgo/RJ</span>
+                <h4>Tucanus</h4>
+                <div class="regional-team-programs">
+                  <a href="https://frc-events.firstinspires.org/team/9050" target="_blank" rel="noopener noreferrer" aria-label="Tucanus equipe 9050, informações oficiais da FIRST">
+                    <span>FRC</span><strong>#9050</strong>
+                  </a>
+                </div>
+              </div>
+              <button class="regional-team-map-button" type="button" data-select-representative="tucanus-sudeste" aria-pressed="false">Ver no mapa</button>
+            </article>
+          </div>
+        </section>
 
         <div class="collection-points" data-collection-points aria-label="Lista de pontos de coleta">
           <article class="collection-point-card reveal" data-collection-card="sao-goncalo">
@@ -1705,7 +1773,7 @@
   </footer>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
-  <script src="script.js?v=20261219-ferreira-costa"></script>
+  <script src="script.js?v=20261219-regional-representatives"></script>
 </body>
 </html>
 
