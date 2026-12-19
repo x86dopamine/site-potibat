@@ -468,6 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const collectionLocationButton = document.querySelector('[data-find-collection]');
   const collectionEntryButtons = document.querySelectorAll('[data-collection-entry]');
   const collectionPointsContainer = document.querySelector('[data-collection-points]');
+  const founderRegionMapButton = document.querySelector('[data-select-founder-region]');
   const representativeMapButtons = document.querySelectorAll('[data-select-representative]');
 
   const collectionPoints = [
@@ -960,6 +961,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let hasMapFocus = false;
     let collectionPointsAreVisible = false;
     let collectionRouteLayer = null;
+    let brazilMaskLayer = null;
+    let brazilOutlineLayer = null;
     let collectionUserMarker = null;
     let currentCollectionPosition = null;
     let routeRequestController = null;
@@ -1023,7 +1026,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadRepresentativeRegionLayer() {
-      if (representativeRegionLayer) return Promise.resolve(true);
+      if (representativeRegionLayer && brazilMaskLayer && brazilOutlineLayer) return Promise.resolve(true);
       if (representativeRegionRequest) return representativeRegionRequest;
 
       const boundariesUrl = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=UF';
@@ -1033,7 +1036,8 @@ document.addEventListener('DOMContentLoaded', () => {
           return response.json();
         })
         .then((data) => {
-          const features = (data.features || []).map((feature) => {
+          const allBrazilFeatures = data.features || [];
+          const features = allBrazilFeatures.map((feature) => {
             const rawCode = feature.properties?.codarea ?? feature.id ?? '';
             const stateCode = String(rawCode).slice(-2).padStart(2, '0');
             const state = representativeStatesByCode[stateCode];
@@ -1054,10 +1058,52 @@ document.addEventListener('DOMContentLoaded', () => {
           const loadedRegions = new Set(features.map((feature) => feature.properties.regionName));
           if (
             features.length !== Object.keys(representativeStatesByCode).length ||
+            allBrazilFeatures.length < 27 ||
             ['Norte', 'Nordeste', 'Sul', 'Sudeste'].some((region) => !loadedRegions.has(region))
           ) {
             throw new Error('A malha não retornou todas as regiões esperadas.');
           }
+
+          const brazilExteriorRings = allBrazilFeatures.flatMap((feature) => {
+            const geometry = feature.geometry;
+            if (!geometry) return [];
+            const polygons = geometry.type === 'Polygon'
+              ? [geometry.coordinates]
+              : geometry.type === 'MultiPolygon'
+                ? geometry.coordinates
+                : [];
+            return polygons.map((polygon) => polygon[0]).filter(Boolean);
+          });
+          if (brazilExteriorRings.length < 27) {
+            throw new Error('Os contornos completos do Brasil não foram recebidos.');
+          }
+
+          const worldRing = [[85, -180], [85, 180], [-85, 180], [-85, -180], [85, -180]];
+          const maskRings = [worldRing, ...brazilExteriorRings].map((ring) =>
+            ring.map(([longitude, latitude]) => [latitude, longitude])
+          );
+          brazilMaskLayer = window.L.polygon(maskRings, {
+            stroke: false,
+            fill: true,
+            fillColor: '#111114',
+            fillOpacity: 1,
+            fillRule: 'evenodd',
+            interactive: false,
+            bubblingMouseEvents: false,
+          }).addTo(collectionMap);
+          brazilOutlineLayer = window.L.geoJSON(
+            { type: 'FeatureCollection', features: allBrazilFeatures },
+            {
+              style: () => ({
+                color: '#d8e0e1',
+                weight: 0.8,
+                opacity: 0.8,
+                fill: false,
+              }),
+              interactive: false,
+            }
+          ).addTo(collectionMap);
+          const brazilBounds = brazilOutlineLayer.getBounds();
 
           representativeRegionLayer = window.L.geoJSON(
             { type: 'FeatureCollection', features },
@@ -1101,7 +1147,7 @@ document.addEventListener('DOMContentLoaded', () => {
           });
 
           if (!hasMapFocus) {
-            collectionMap.fitBounds(representativeRegionLayer.getBounds(), {
+            collectionMap.fitBounds(brazilBounds, {
               padding: [34, 34],
               maxZoom: 5,
               animate: !prefersReducedMotion,
@@ -1210,6 +1256,8 @@ document.addEventListener('DOMContentLoaded', () => {
       founderMapMarker.on('click', () => {
         collectionPointsAreVisible = true;
         collectionMarkers.forEach((marker) => marker.addTo(collectionMap));
+        founderRegionMapButton?.setAttribute('aria-pressed', 'true');
+        representativeMapButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
         hasMapFocus = true;
         collectionRouteLayer?.remove();
         collectionRouteLayer = null;
@@ -1239,6 +1287,7 @@ document.addEventListener('DOMContentLoaded', () => {
       representativeMapButtons.forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.selectRepresentative === representativeId));
       });
+      founderRegionMapButton?.setAttribute('aria-pressed', 'false');
       collectionRouteLayer?.remove();
       collectionRouteLayer = null;
       collectionRouteSummary.hidden = true;
@@ -1248,6 +1297,26 @@ document.addEventListener('DOMContentLoaded', () => {
       hasMapFocus = true;
       collectionMap.flyTo(representativeMarker.getLatLng(), 5.6, { animate: !prefersReducedMotion });
       representativeMarker.openPopup();
+    }
+
+    function focusFounderRegion() {
+      if (!initializeCollectionMap()) return;
+
+      founderRegionMapButton?.setAttribute('aria-pressed', 'true');
+      representativeMapButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
+      collectionRouteLayer?.remove();
+      collectionRouteLayer = null;
+      collectionRouteSummary.hidden = true;
+
+      const founderPosition = founderMapMarker?.getLatLng();
+      if (!founderPosition) return;
+      hasMapFocus = true;
+      collectionMap.flyTo(founderPosition, 5.6, { animate: !prefersReducedMotion });
+      collectionMapElement.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'center',
+      });
+      setCollectionStatus('Clique no símbolo POTIBAT #9048 para exibir os pontos de coleta do RN.');
     }
     function updateExternalRoutes(origin) {
       collectionPoints.forEach((point) => {
@@ -1519,6 +1588,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     collectionLocationButton.addEventListener('click', requestNearestCollectionPoint);
+    founderRegionMapButton?.addEventListener('click', focusFounderRegion);
 
     representativeMapButtons.forEach((button) => {
       button.addEventListener('click', () => {
