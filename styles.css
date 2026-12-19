@@ -1740,6 +1740,25 @@ button:focus-visible {
   color: var(--team-accent);
 }
 
+.regional-founder-map-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 3px;
+  padding: 6px 10px;
+  color: #ffdfe1;
+  background: rgba(228, 32, 46, 0.13);
+  border: 1px solid rgba(228, 32, 46, 0.58);
+  border-radius: 3px;
+}
+
+.regional-founder-map-button:hover,
+.regional-founder-map-button[aria-pressed="true"] {
+  color: #fff;
+  background: rgba(228, 32, 46, 0.25);
+  border-color: #e4202e;
+}
+
 .regional-impact {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1989,6 +2008,8 @@ button:focus-visible {
     margin-left: 87px;
   }
 
+  .regional-team-card--founder .regional-founder-map-button { margin-left: 87px; }
+
   .regional-impact {
     grid-template-columns: minmax(0, 1.2fr) minmax(190px, 0.8fr);
     gap: 30px;
@@ -2026,6 +2047,8 @@ button:focus-visible {
   .regional-team-map-button {
     margin-left: 78px;
   }
+
+  .regional-team-card--founder .regional-founder-map-button { margin-left: 78px; }
 
   .regional-impact {
     grid-template-columns: minmax(0, 1fr);
