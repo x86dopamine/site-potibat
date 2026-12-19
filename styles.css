@@ -1339,29 +1339,6 @@ button:focus-visible {
   border-radius: 50%;
 }
 
-.founder-map-marker {
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
-  padding: 4px;
-  overflow: hidden;
-  background: #111114;
-  border: 3px solid #e4202e;
-  border-radius: 50%;
-  box-shadow: 0 0 0 7px rgba(228, 32, 46, 0.26), 0 12px 28px rgba(0, 0, 0, 0.62);
-}
-
-.founder-map-marker img {
-  display: block;
-  width: 76px;
-  height: 76px;
-  object-fit: cover;
-  object-position: center;
-  border: 1px solid #f5f5f1;
-  border-radius: 50%;
-}
-
 .collection-map-shell.is-regional-overview .collection-map-marker {
   transform: scale(0.52);
   box-shadow: 0 0 0 2px rgba(228, 32, 46, 0.24), 0 2px 6px rgba(0, 0, 0, 0.55);
@@ -1440,6 +1417,7 @@ button:focus-visible {
 }
 
 .regional-representative-marker--north { --representative-color: #49bfe8; }
+.regional-representative-marker--founder { --representative-color: #e4202e; }
 .regional-representative-marker--south { --representative-color: #edae48; }
 .regional-representative-marker--southeast { --representative-color: #ed5a70; }
 
@@ -1599,6 +1577,13 @@ button:focus-visible {
   line-height: 1.65;
 }
 
+.regional-network-representatives-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
 .regional-network-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1621,6 +1606,7 @@ button:focus-visible {
 }
 
 .regional-team-card--north { --team-accent: #49bfe8; }
+.regional-team-card--founder { --team-accent: #e4202e; max-width: 480px; margin-bottom: 30px; }
 .regional-team-card--south { --team-accent: #edae48; }
 .regional-team-card--southeast { --team-accent: #ed5a70; }
 
