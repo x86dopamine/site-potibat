@@ -463,15 +463,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const collectionMapElement = document.getElementById('collection-map');
   const collectionMapShell = collectionMapElement?.closest('.collection-map-shell');
   const collectionMapFallback = document.querySelector('[data-collection-map-fallback]');
-  const regionalMapLegend = document.querySelector('[data-regional-legend]');
   const collectionStatus = document.querySelector('[data-collection-status]');
   const collectionRouteSummary = document.querySelector('[data-route-summary]');
   const collectionLocationButton = document.querySelector('[data-find-collection]');
   const collectionEntryButtons = document.querySelectorAll('[data-collection-entry]');
   const collectionPointsContainer = document.querySelector('[data-collection-points]');
-  const collectionMapModeButtons = document.querySelectorAll('[data-map-mode]');
   const representativeMapButtons = document.querySelectorAll('[data-select-representative]');
-  const collectionImpactButton = document.querySelector('[data-select-impact]');
 
   const collectionPoints = [
     {
@@ -834,8 +831,8 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'ParaTech',
       region: 'Norte',
       city: 'Belém/PA',
-      latitude: -1.4558,
-      longitude: -48.5039,
+      latitude: -4.7,
+      longitude: -61.2,
       markerType: 'north',
       teams: [
         { program: 'FTC', number: '22978', name: 'ParaTech FTC', logoKey: 'paratech-ftc-22978', url: 'https://ftc-events.firstinspires.org/team/22978' },
@@ -847,8 +844,8 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'The Brazilian Trail Blazers',
       region: 'Sul',
       city: 'Gravataí/RS',
-      latitude: -29.942,
-      longitude: -50.992,
+      latitude: -28,
+      longitude: -51.5,
       markerType: 'south',
       teams: [
         { program: 'FRC', number: '1772', name: 'The Brazilian Trail Blazers', logoKey: 'trailblazers-frc-1772', url: 'https://frc-events.firstinspires.org/team/1772' },
@@ -859,8 +856,8 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Tucanus',
       region: 'Sudeste',
       city: 'Nova Friburgo/RJ',
-      latitude: -22.281,
-      longitude: -42.531,
+      latitude: -20.2,
+      longitude: -45.8,
       markerType: 'southeast',
       teams: [
         { program: 'FRC', number: '9050', name: 'Tucanus', logoKey: 'tucanus-frc-9050', url: 'https://frc-events.firstinspires.org/team/9050' },
@@ -876,6 +873,15 @@ document.addEventListener('DOMContentLoaded', () => {
     '15': { name: 'Pará', region: 'Norte', representative: 'ParaTech' },
     '16': { name: 'Amapá', region: 'Norte', representative: 'ParaTech' },
     '17': { name: 'Tocantins', region: 'Norte', representative: 'ParaTech' },
+    '21': { name: 'Maranhão', region: 'Nordeste' },
+    '22': { name: 'Piauí', region: 'Nordeste' },
+    '23': { name: 'Ceará', region: 'Nordeste' },
+    '24': { name: 'Rio Grande do Norte', region: 'Nordeste' },
+    '25': { name: 'Paraíba', region: 'Nordeste' },
+    '26': { name: 'Pernambuco', region: 'Nordeste' },
+    '27': { name: 'Alagoas', region: 'Nordeste' },
+    '28': { name: 'Sergipe', region: 'Nordeste' },
+    '29': { name: 'Bahia', region: 'Nordeste' },
     '31': { name: 'Minas Gerais', region: 'Sudeste', representative: 'Tucanus' },
     '32': { name: 'Espírito Santo', region: 'Sudeste', representative: 'Tucanus' },
     '33': { name: 'Rio de Janeiro', region: 'Sudeste', representative: 'Tucanus' },
@@ -883,7 +889,6 @@ document.addEventListener('DOMContentLoaded', () => {
     '41': { name: 'Paraná', region: 'Sul', representative: 'The Brazilian Trail Blazers' },
     '42': { name: 'Santa Catarina', region: 'Sul', representative: 'The Brazilian Trail Blazers' },
     '43': { name: 'Rio Grande do Sul', region: 'Sul', representative: 'The Brazilian Trail Blazers' },
-    '24': { name: 'Rio Grande do Norte', region: 'Impacto no RN', representative: 'PotiTransforma', impact: true },
   };
 
   const regionalTeamLogoSources = window.PotiTransformaTeamLogos || {};
@@ -944,16 +949,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const representativeMarkers = new Map();
     const representativeRegionColors = {
       Norte: '#49bfe8',
+      Nordeste: '#e4202e',
       Sul: '#edae48',
       Sudeste: '#ed5a70',
-      'Impacto no RN': '#e4202e',
     };
     let collectionMap = null;
-    let currentCollectionMapMode = 'collection';
     let representativeRegionLayer = null;
-    let impactRegionLayer = null;
     let representativeRegionRequest = null;
-    let currentRepresentativeFocusId = null;
+    let hasMapFocus = false;
     let collectionRouteLayer = null;
     let collectionUserMarker = null;
     let currentCollectionPosition = null;
@@ -1018,7 +1021,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadRepresentativeRegionLayer() {
-      if (representativeRegionLayer && impactRegionLayer) return Promise.resolve(true);
+      if (representativeRegionLayer) return Promise.resolve(true);
       if (representativeRegionRequest) return representativeRegionRequest;
 
       const boundariesUrl = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=UF';
@@ -1042,54 +1045,51 @@ document.addEventListener('DOMContentLoaded', () => {
                 stateName: state.name,
                 regionName: state.region,
                 representativeName: state.representative,
-                isImpactLocation: Boolean(state.impact),
               },
             };
           }).filter(Boolean);
 
-          const representativeFeatures = features.filter((feature) => !feature.properties.isImpactLocation);
-          const impactFeatures = features.filter((feature) => feature.properties.isImpactLocation);
-          if (!representativeFeatures.length || !impactFeatures.length) {
-            throw new Error('A malha não retornou todas as áreas esperadas.');
+          const loadedRegions = new Set(features.map((feature) => feature.properties.regionName));
+          if (['Norte', 'Nordeste', 'Sul', 'Sudeste'].some((region) => !loadedRegions.has(region))) {
+            throw new Error('A malha não retornou todas as regiões esperadas.');
           }
 
-          const createStateLayer = (stateFeatures) => window.L.geoJSON(
-            { type: 'FeatureCollection', features: stateFeatures },
+          representativeRegionLayer = window.L.geoJSON(
+            { type: 'FeatureCollection', features },
             {
               style: (feature) => ({
                 color: '#f5f5f1',
                 weight: 1.25,
                 opacity: 0.88,
                 fillColor: representativeRegionColors[feature.properties.regionName],
-                fillOpacity: 0.66,
+                fillOpacity: 0.62,
               }),
               onEachFeature: (feature, layer) => {
-                const { regionName, representativeName, stateName, isImpactLocation } = feature.properties;
-                const popupContent = isImpactLocation
-                  ? `<div class="representative-popup"><strong>${stateName}</strong><span>Mais de 1.500 cadeiras de rodas já doadas no Rio Grande do Norte</span><span>Impacto informado pela equipe POTIBAT</span></div>`
-                  : `<div class="representative-popup"><strong>Região ${regionName}</strong><span>${stateName}</span><span>Representada por ${representativeName} no PotiTransforma</span></div>`;
-                layer.bindPopup(popupContent);
+                const { regionName, representativeName, stateName } = feature.properties;
+                const representativeText = representativeName
+                  ? `<span>Representada por ${representativeName} no PotiTransforma</span>`
+                  : '';
+                layer.bindPopup(
+                  `<div class="representative-popup"><strong>Região ${regionName}</strong><span>${stateName}</span>${representativeText}</div>`
+                );
               },
             }
           );
 
-          representativeRegionLayer = createStateLayer(representativeFeatures);
-          impactRegionLayer = createStateLayer(impactFeatures);
+          representativeRegionLayer.addTo(collectionMap);
+          regionalRepresentatives.forEach((representative) => {
+            const regionFeatures = features.filter(
+              (feature) => feature.properties.regionName === representative.region
+            );
+            if (!regionFeatures.length) return;
+            const regionBounds = window.L.geoJSON({ type: 'FeatureCollection', features: regionFeatures }).getBounds();
+            representativeMarkers.get(representative.id)?.setLatLng(regionBounds.getCenter());
+          });
 
-          if (currentCollectionMapMode === 'representatives') {
-            representativeRegionLayer.addTo(collectionMap);
-            if (!currentRepresentativeFocusId) {
-              collectionMap.fitBounds(representativeRegionLayer.getBounds(), {
-                padding: [34, 34],
-                maxZoom: 5,
-                animate: !prefersReducedMotion,
-              });
-            }
-          } else if (currentCollectionMapMode === 'impact') {
-            impactRegionLayer.addTo(collectionMap);
-            collectionMap.fitBounds(impactRegionLayer.getBounds(), {
-              padding: [48, 48],
-              maxZoom: 7,
+          if (!hasMapFocus) {
+            collectionMap.fitBounds(representativeRegionLayer.getBounds(), {
+              padding: [34, 34],
+              maxZoom: 5,
               animate: !prefersReducedMotion,
             });
           }
@@ -1099,9 +1099,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch((error) => {
           console.warn('A camada de regiões representadas não pôde ser carregada.', error);
           representativeRegionRequest = null;
-          if (currentCollectionMapMode === 'representatives' || currentCollectionMapMode === 'impact') {
-            setCollectionStatus('Os dados do mapa não carregaram. Confira sua conexão e tente novamente.', 'error');
-          }
+          setCollectionStatus('Os contornos regionais não carregaram. Os pontos de coleta continuam disponíveis no mapa.', 'error');
           return false;
         });
 
@@ -1133,13 +1131,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       collectionPoints.forEach((point) => {
         const markerType = point.markerType === 'sesi' ? 'sesi' : 'inclusao';
-        const markerLabel = markerType === 'sesi' ? 'SESI Escola' : 'Tampinha da Inclusão';
+        const markerLabel = `Ponto de coleta ${point.name}, POTIBAT equipe 9048`;
+        const potibatLogo = regionalTeamLogoSources['potibat-9048'];
         const markerIcon = window.L.divIcon({
           className: '',
-          html: `<span class="collection-map-marker collection-map-marker--${markerType}" aria-label="${markerLabel}"></span>`,
-          iconSize: [60, 60],
-          iconAnchor: [30, 30],
-          popupAnchor: [0, -32],
+          html: `<span class="collection-map-marker collection-map-marker--${markerType}" role="img" aria-label="${markerLabel}"><img src="${potibatLogo || ''}" alt=""></span>`,
+          iconSize: [48, 48],
+          iconAnchor: [24, 24],
+          popupAnchor: [0, -26],
         });
         const marker = window.L.marker([point.latitude, point.longitude], {
           icon: markerIcon,
@@ -1178,8 +1177,8 @@ document.addEventListener('DOMContentLoaded', () => {
           [representative.latitude, representative.longitude],
           { icon: representativeIcon, zIndexOffset: 500 }
         ).bindPopup(
-          `<div class="representative-popup"><strong>${representative.name}</strong><span>Representante oficial do PotiTransforma · Região ${representative.region}</span><span>${representative.city} · localização aproximada no município</span><div class="representative-popup-teams">${teamLinks}</div></div>`
-        );
+          `<div class="representative-popup"><strong>${representative.name}</strong><span>Representante oficial do PotiTransforma · Região ${representative.region}</span><span>Logo centralizada na região. Equipe sediada em ${representative.city}.</span><div class="representative-popup-teams">${teamLinks}</div></div>`
+        ).addTo(collectionMap);
 
         representativeMarkers.set(representative.id, representativeMarker);
       });
@@ -1189,101 +1188,32 @@ document.addEventListener('DOMContentLoaded', () => {
         maxZoom: 8,
         animate: !prefersReducedMotion,
       });
+      collectionMap.on('zoomend', () => {
+        collectionMapShell?.classList.toggle('is-regional-overview', collectionMap.getZoom() <= 5);
+      });
+      collectionMapShell?.classList.toggle('is-regional-overview', collectionMap.getZoom() <= 5);
       collectionMapShell?.classList.add('is-ready');
+      loadRepresentativeRegionLayer();
       window.setTimeout(() => collectionMap.invalidateSize(), 120);
       return true;
     }
 
-    function setCollectionMapMode(mode, focusId = null) {
+    function focusRegionalRepresentative(representativeId) {
       if (!initializeCollectionMap()) return;
 
-      currentCollectionMapMode = ['representatives', 'impact'].includes(mode) ? mode : 'collection';
-      currentRepresentativeFocusId = currentCollectionMapMode === 'representatives' ? focusId : null;
-      collectionMapShell?.classList.toggle('is-regional-view', currentCollectionMapMode === 'representatives');
-      collectionMapShell?.classList.toggle('is-impact-view', currentCollectionMapMode === 'impact');
-      if (regionalMapLegend) regionalMapLegend.hidden = currentCollectionMapMode === 'collection';
-      collectionMapModeButtons.forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.mapMode === currentCollectionMapMode));
-      });
       representativeMapButtons.forEach((button) => {
-        button.setAttribute(
-          'aria-pressed',
-          String(currentCollectionMapMode === 'representatives' && button.dataset.selectRepresentative === focusId)
-        );
+        button.setAttribute('aria-pressed', String(button.dataset.selectRepresentative === representativeId));
       });
       collectionRouteLayer?.remove();
       collectionRouteLayer = null;
       collectionRouteSummary.hidden = true;
 
-      if (currentCollectionMapMode === 'representatives') {
-        collectionMarkers.forEach((marker) => marker.remove());
-        collectionUserMarker?.remove();
-        impactRegionLayer?.remove();
-        representativeMarkers.forEach((marker) => marker.addTo(collectionMap));
-        if (representativeRegionLayer) representativeRegionLayer.addTo(collectionMap);
-        loadRepresentativeRegionLayer();
-
-        const targetMarker = focusId ? representativeMarkers.get(focusId) : null;
-        if (targetMarker) {
-          const representative = regionalRepresentatives.find((item) => item.id === focusId);
-          collectionMap.flyTo([representative.latitude, representative.longitude], 11, {
-            animate: !prefersReducedMotion,
-          });
-          targetMarker.openPopup();
-        } else if (representativeRegionLayer) {
-          collectionMap.fitBounds(representativeRegionLayer.getBounds(), {
-            padding: [34, 34],
-            maxZoom: 5,
-            animate: !prefersReducedMotion,
-          });
-        } else {
-          collectionMap.fitBounds(
-            regionalRepresentatives.map((representative) => [representative.latitude, representative.longitude]),
-            { padding: [54, 54], maxZoom: 5, animate: !prefersReducedMotion }
-          );
-        }
-        return;
-      }
-
-      if (currentCollectionMapMode === 'impact') {
-        collectionMarkers.forEach((marker) => marker.remove());
-        collectionUserMarker?.remove();
-        representativeMarkers.forEach((marker) => marker.remove());
-        representativeRegionLayer?.remove();
-        if (impactRegionLayer) {
-          impactRegionLayer.addTo(collectionMap);
-          collectionMap.fitBounds(impactRegionLayer.getBounds(), {
-            padding: [48, 48],
-            maxZoom: 7,
-            animate: !prefersReducedMotion,
-          });
-        } else {
-          collectionMap.flyTo([-5.8, -36.5], 6, { animate: !prefersReducedMotion });
-        }
-        loadRepresentativeRegionLayer();
-        return;
-      }
-
-      representativeMarkers.forEach((marker) => marker.remove());
-      representativeRegionLayer?.remove();
-      impactRegionLayer?.remove();
-      collectionMarkers.forEach((marker) => marker.addTo(collectionMap));
-      if (collectionUserMarker && currentCollectionPosition) collectionUserMarker.addTo(collectionMap);
-
-      if (focusId) {
-        const point = getCollectionPoint(focusId);
-        if (point) {
-          collectionMap.flyTo([point.latitude, point.longitude], 15, { animate: !prefersReducedMotion });
-          collectionMarkers.get(point.id)?.openPopup();
-        }
-      } else {
-        collectionMap.fitBounds(
-          collectionPoints.map((point) => [point.latitude, point.longitude]),
-          { padding: [42, 42], maxZoom: 8, animate: !prefersReducedMotion }
-        );
-      }
+      const representativeMarker = representativeMarkers.get(representativeId);
+      if (!representativeMarker) return;
+      hasMapFocus = true;
+      collectionMap.flyTo(representativeMarker.getLatLng(), 5.6, { animate: !prefersReducedMotion });
+      representativeMarker.openPopup();
     }
-
     function updateExternalRoutes(origin) {
       collectionPoints.forEach((point) => {
         const link = document.querySelector(`[data-external-route="${point.id}"]`);
@@ -1315,6 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
       })
         .addTo(collectionMap)
         .bindPopup('<strong>Você está aqui</strong>');
+      hasMapFocus = true;
     }
 
     async function getRoadDistances(origin) {
@@ -1396,6 +1327,7 @@ document.addEventListener('DOMContentLoaded', () => {
             lineCap: 'round',
             lineJoin: 'round',
           }).addTo(collectionMap);
+          hasMapFocus = true;
           collectionMap.fitBounds(collectionRouteLayer.getBounds(), {
             padding: [48, 48],
             animate: !prefersReducedMotion,
@@ -1437,10 +1369,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!point) return;
 
       initializeCollectionMap();
-      if (currentCollectionMapMode !== 'collection') setCollectionMapMode('collection', point.id);
       activateCollectionCard(point.id);
 
       if (collectionMap && !currentCollectionPosition) {
+        hasMapFocus = true;
         collectionMap.flyTo([point.latitude, point.longitude], 15, {
           animate: !prefersReducedMotion,
         });
@@ -1493,7 +1425,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isFindingCollectionPoint) return;
 
       initializeCollectionMap();
-      if (currentCollectionMapMode !== 'collection') setCollectionMapMode('collection');
 
       if (!('geolocation' in navigator)) {
         setCollectionStatus('Seu navegador não oferece geolocalização. Use os links “Abrir rota” nos pontos de coleta.', 'error');
@@ -1541,15 +1472,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     collectionLocationButton.addEventListener('click', requestNearestCollectionPoint);
 
-    collectionMapModeButtons.forEach((button) => {
-      button.addEventListener('click', () => setCollectionMapMode(button.dataset.mapMode));
-    });
-
-    collectionImpactButton?.addEventListener('click', () => setCollectionMapMode('impact'));
-
     representativeMapButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        setCollectionMapMode('representatives', button.dataset.selectRepresentative);
+        focusRegionalRepresentative(button.dataset.selectRepresentative);
       });
     });
 
