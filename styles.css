@@ -1637,6 +1637,22 @@ button:focus-visible {
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
 }
 
+.regional-team-identity--founder {
+  width: 74px;
+  height: 74px;
+  overflow: hidden;
+  background: #e4202e;
+  border-radius: 4px;
+}
+
+.regional-team-identity--founder img {
+  width: 74px;
+  height: 74px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
 .regional-team-identity--pair img {
   width: 58px;
   height: 58px;
@@ -1996,6 +2012,9 @@ button:focus-visible {
     width: 66px;
     height: 66px;
   }
+
+  .regional-team-identity--founder { width: 60px; height: 60px; }
+  .regional-team-identity--founder img { width: 60px; height: 60px; }
 
   .regional-team-identity img { width: 60px; height: 60px; }
   .regional-team-identity--pair img { width: 45px; height: 45px; }
