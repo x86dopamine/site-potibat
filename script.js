@@ -463,6 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const collectionMapElement = document.getElementById('collection-map');
   const collectionMapShell = collectionMapElement?.closest('.collection-map-shell');
   const collectionMapFallback = document.querySelector('[data-collection-map-fallback]');
+  const regionalMapLegend = document.querySelector('[data-regional-legend]');
   const collectionStatus = document.querySelector('[data-collection-status]');
   const collectionRouteSummary = document.querySelector('[data-route-summary]');
   const collectionLocationButton = document.querySelector('[data-find-collection]');
@@ -470,6 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const collectionPointsContainer = document.querySelector('[data-collection-points]');
   const collectionMapModeButtons = document.querySelectorAll('[data-map-mode]');
   const representativeMapButtons = document.querySelectorAll('[data-select-representative]');
+  const collectionImpactButton = document.querySelector('[data-select-impact]');
 
   const collectionPoints = [
     {
@@ -834,11 +836,10 @@ document.addEventListener('DOMContentLoaded', () => {
       city: 'Belém/PA',
       latitude: -1.4558,
       longitude: -48.5039,
-      markerLabel: 'PT',
       markerType: 'north',
       teams: [
-        { program: 'FTC', number: '22978', url: 'https://ftc-events.firstinspires.org/team/22978' },
-        { program: 'FRC', number: '9302', url: 'https://frc-events.firstinspires.org/team/9302' },
+        { program: 'FTC', number: '22978', name: 'ParaTech FTC', logoKey: 'paratech-ftc-22978', url: 'https://ftc-events.firstinspires.org/team/22978' },
+        { program: 'FRC', number: '9302', name: 'ParaTech FRC', logoKey: 'paratech-frc-9302', url: 'https://frc-events.firstinspires.org/team/9302' },
       ],
     },
     {
@@ -848,10 +849,9 @@ document.addEventListener('DOMContentLoaded', () => {
       city: 'Gravataí/RS',
       latitude: -29.942,
       longitude: -50.992,
-      markerLabel: 'TB',
       markerType: 'south',
       teams: [
-        { program: 'FRC', number: '1772', url: 'https://frc-events.firstinspires.org/team/1772' },
+        { program: 'FRC', number: '1772', name: 'The Brazilian Trail Blazers', logoKey: 'trailblazers-frc-1772', url: 'https://frc-events.firstinspires.org/team/1772' },
       ],
     },
     {
@@ -861,13 +861,32 @@ document.addEventListener('DOMContentLoaded', () => {
       city: 'Nova Friburgo/RJ',
       latitude: -22.281,
       longitude: -42.531,
-      markerLabel: 'TU',
       markerType: 'southeast',
       teams: [
-        { program: 'FRC', number: '9050', url: 'https://frc-events.firstinspires.org/team/9050' },
+        { program: 'FRC', number: '9050', name: 'Tucanus', logoKey: 'tucanus-frc-9050', url: 'https://frc-events.firstinspires.org/team/9050' },
       ],
     },
   ];
+
+  const representativeStatesByCode = {
+    '11': { name: 'Rondônia', region: 'Norte', representative: 'ParaTech' },
+    '12': { name: 'Acre', region: 'Norte', representative: 'ParaTech' },
+    '13': { name: 'Amazonas', region: 'Norte', representative: 'ParaTech' },
+    '14': { name: 'Roraima', region: 'Norte', representative: 'ParaTech' },
+    '15': { name: 'Pará', region: 'Norte', representative: 'ParaTech' },
+    '16': { name: 'Amapá', region: 'Norte', representative: 'ParaTech' },
+    '17': { name: 'Tocantins', region: 'Norte', representative: 'ParaTech' },
+    '31': { name: 'Minas Gerais', region: 'Sudeste', representative: 'Tucanus' },
+    '32': { name: 'Espírito Santo', region: 'Sudeste', representative: 'Tucanus' },
+    '33': { name: 'Rio de Janeiro', region: 'Sudeste', representative: 'Tucanus' },
+    '35': { name: 'São Paulo', region: 'Sudeste', representative: 'Tucanus' },
+    '41': { name: 'Paraná', region: 'Sul', representative: 'The Brazilian Trail Blazers' },
+    '42': { name: 'Santa Catarina', region: 'Sul', representative: 'The Brazilian Trail Blazers' },
+    '43': { name: 'Rio Grande do Sul', region: 'Sul', representative: 'The Brazilian Trail Blazers' },
+    '24': { name: 'Rio Grande do Norte', region: 'Impacto no RN', representative: 'PotiTransforma', impact: true },
+  };
+
+  const regionalTeamLogoSources = window.PotiTransformaTeamLogos || {};
 
   if (
     collectionSection &&
@@ -923,8 +942,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const collectionCards = Array.from(document.querySelectorAll('[data-collection-card]'));
     const collectionMarkers = new Map();
     const representativeMarkers = new Map();
+    const representativeRegionColors = {
+      Norte: '#49bfe8',
+      Sul: '#edae48',
+      Sudeste: '#ed5a70',
+      'Impacto no RN': '#e4202e',
+    };
     let collectionMap = null;
     let currentCollectionMapMode = 'collection';
+    let representativeRegionLayer = null;
+    let impactRegionLayer = null;
+    let representativeRegionRequest = null;
+    let currentRepresentativeFocusId = null;
     let collectionRouteLayer = null;
     let collectionUserMarker = null;
     let currentCollectionPosition = null;
@@ -988,6 +1017,97 @@ document.addEventListener('DOMContentLoaded', () => {
       collectionMapFallback?.querySelector('.collection-loader')?.remove();
     }
 
+    function loadRepresentativeRegionLayer() {
+      if (representativeRegionLayer && impactRegionLayer) return Promise.resolve(true);
+      if (representativeRegionRequest) return representativeRegionRequest;
+
+      const boundariesUrl = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=UF';
+      representativeRegionRequest = fetch(boundariesUrl)
+        .then((response) => {
+          if (!response.ok) throw new Error('A malha do IBGE não respondeu.');
+          return response.json();
+        })
+        .then((data) => {
+          const features = (data.features || []).map((feature) => {
+            const rawCode = feature.properties?.codarea ?? feature.id ?? '';
+            const stateCode = String(rawCode).slice(-2).padStart(2, '0');
+            const state = representativeStatesByCode[stateCode];
+            if (!state) return null;
+
+            return {
+              ...feature,
+              properties: {
+                ...feature.properties,
+                stateCode,
+                stateName: state.name,
+                regionName: state.region,
+                representativeName: state.representative,
+                isImpactLocation: Boolean(state.impact),
+              },
+            };
+          }).filter(Boolean);
+
+          const representativeFeatures = features.filter((feature) => !feature.properties.isImpactLocation);
+          const impactFeatures = features.filter((feature) => feature.properties.isImpactLocation);
+          if (!representativeFeatures.length || !impactFeatures.length) {
+            throw new Error('A malha não retornou todas as áreas esperadas.');
+          }
+
+          const createStateLayer = (stateFeatures) => window.L.geoJSON(
+            { type: 'FeatureCollection', features: stateFeatures },
+            {
+              style: (feature) => ({
+                color: '#f5f5f1',
+                weight: 1.25,
+                opacity: 0.88,
+                fillColor: representativeRegionColors[feature.properties.regionName],
+                fillOpacity: 0.66,
+              }),
+              onEachFeature: (feature, layer) => {
+                const { regionName, representativeName, stateName, isImpactLocation } = feature.properties;
+                const popupContent = isImpactLocation
+                  ? `<div class="representative-popup"><strong>${stateName}</strong><span>Mais de 1.500 cadeiras de rodas já doadas no Rio Grande do Norte</span><span>Impacto informado pela equipe POTIBAT</span></div>`
+                  : `<div class="representative-popup"><strong>Região ${regionName}</strong><span>${stateName}</span><span>Representada por ${representativeName} no PotiTransforma</span></div>`;
+                layer.bindPopup(popupContent);
+              },
+            }
+          );
+
+          representativeRegionLayer = createStateLayer(representativeFeatures);
+          impactRegionLayer = createStateLayer(impactFeatures);
+
+          if (currentCollectionMapMode === 'representatives') {
+            representativeRegionLayer.addTo(collectionMap);
+            if (!currentRepresentativeFocusId) {
+              collectionMap.fitBounds(representativeRegionLayer.getBounds(), {
+                padding: [34, 34],
+                maxZoom: 5,
+                animate: !prefersReducedMotion,
+              });
+            }
+          } else if (currentCollectionMapMode === 'impact') {
+            impactRegionLayer.addTo(collectionMap);
+            collectionMap.fitBounds(impactRegionLayer.getBounds(), {
+              padding: [48, 48],
+              maxZoom: 7,
+              animate: !prefersReducedMotion,
+            });
+          }
+
+          return true;
+        })
+        .catch((error) => {
+          console.warn('A camada de regiões representadas não pôde ser carregada.', error);
+          representativeRegionRequest = null;
+          if (currentCollectionMapMode === 'representatives' || currentCollectionMapMode === 'impact') {
+            setCollectionStatus('Os dados do mapa não carregaram. Confira sua conexão e tente novamente.', 'error');
+          }
+          return false;
+        });
+
+      return representativeRegionRequest;
+    }
+
     function initializeCollectionMap() {
       if (collectionMap) {
         window.setTimeout(() => collectionMap.invalidateSize(), 80);
@@ -1034,21 +1154,31 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       regionalRepresentatives.forEach((representative) => {
+        const logoMarkup = representative.teams.map((team) => {
+          const logoSource = regionalTeamLogoSources[team.logoKey];
+          return logoSource
+            ? `<img src="${logoSource}" alt="">`
+            : `<span class="regional-representative-marker-fallback">${team.number}</span>`;
+        }).join('');
+        const markerLabel = `${representative.name}, equipes ${representative.teams.map((team) => `#${team.number}`).join(' e ')}, representante da região ${representative.region}`;
+        const markerLayout = representative.teams.length > 1 ? 'regional-representative-marker--pair' : 'regional-representative-marker--single';
         const representativeIcon = window.L.divIcon({
           className: '',
-          html: `<span class="regional-representative-marker regional-representative-marker--${representative.markerType}" aria-label="${representative.name}, representante da região ${representative.region}">${representative.markerLabel}</span>`,
-          iconSize: [58, 58],
-          iconAnchor: [29, 29],
+          html: `<span class="regional-representative-marker regional-representative-marker--${representative.markerType} ${markerLayout}" aria-label="${markerLabel}">${logoMarkup}</span>`,
+          iconSize: [66, 66],
+          iconAnchor: [33, 33],
           popupAnchor: [0, -28],
         });
-        const teamLinks = representative.teams
-          .map((team) => `<a href="${team.url}" target="_blank" rel="noopener noreferrer">${team.program} #${team.number}</a>`)
-          .join(' · ');
+        const teamLinks = representative.teams.map((team) => {
+          const logoSource = regionalTeamLogoSources[team.logoKey];
+          const teamLogo = logoSource ? `<img src="${logoSource}" alt="">` : '';
+          return `<a class="representative-popup-team" href="${team.url}" target="_blank" rel="noopener noreferrer">${teamLogo}<span>${team.program} #${team.number}</span></a>`;
+        }).join('');
         const representativeMarker = window.L.marker(
           [representative.latitude, representative.longitude],
           { icon: representativeIcon, zIndexOffset: 500 }
         ).bindPopup(
-          `<div class="representative-popup"><strong>${representative.name}</strong><span>Representante oficial do PotiTransforma · Região ${representative.region}</span><span>${representative.city} · localização aproximada no município</span>${teamLinks}</div>`
+          `<div class="representative-popup"><strong>${representative.name}</strong><span>Representante oficial do PotiTransforma · Região ${representative.region}</span><span>${representative.city} · localização aproximada no município</span><div class="representative-popup-teams">${teamLinks}</div></div>`
         );
 
         representativeMarkers.set(representative.id, representativeMarker);
@@ -1067,7 +1197,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function setCollectionMapMode(mode, focusId = null) {
       if (!initializeCollectionMap()) return;
 
-      currentCollectionMapMode = mode === 'representatives' ? 'representatives' : 'collection';
+      currentCollectionMapMode = ['representatives', 'impact'].includes(mode) ? mode : 'collection';
+      currentRepresentativeFocusId = currentCollectionMapMode === 'representatives' ? focusId : null;
+      collectionMapShell?.classList.toggle('is-regional-view', currentCollectionMapMode === 'representatives');
+      collectionMapShell?.classList.toggle('is-impact-view', currentCollectionMapMode === 'impact');
+      if (regionalMapLegend) regionalMapLegend.hidden = currentCollectionMapMode === 'collection';
       collectionMapModeButtons.forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.mapMode === currentCollectionMapMode));
       });
@@ -1084,7 +1218,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentCollectionMapMode === 'representatives') {
         collectionMarkers.forEach((marker) => marker.remove());
         collectionUserMarker?.remove();
+        impactRegionLayer?.remove();
         representativeMarkers.forEach((marker) => marker.addTo(collectionMap));
+        if (representativeRegionLayer) representativeRegionLayer.addTo(collectionMap);
+        loadRepresentativeRegionLayer();
 
         const targetMarker = focusId ? representativeMarkers.get(focusId) : null;
         if (targetMarker) {
@@ -1093,6 +1230,12 @@ document.addEventListener('DOMContentLoaded', () => {
             animate: !prefersReducedMotion,
           });
           targetMarker.openPopup();
+        } else if (representativeRegionLayer) {
+          collectionMap.fitBounds(representativeRegionLayer.getBounds(), {
+            padding: [34, 34],
+            maxZoom: 5,
+            animate: !prefersReducedMotion,
+          });
         } else {
           collectionMap.fitBounds(
             regionalRepresentatives.map((representative) => [representative.latitude, representative.longitude]),
@@ -1102,7 +1245,28 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      if (currentCollectionMapMode === 'impact') {
+        collectionMarkers.forEach((marker) => marker.remove());
+        collectionUserMarker?.remove();
+        representativeMarkers.forEach((marker) => marker.remove());
+        representativeRegionLayer?.remove();
+        if (impactRegionLayer) {
+          impactRegionLayer.addTo(collectionMap);
+          collectionMap.fitBounds(impactRegionLayer.getBounds(), {
+            padding: [48, 48],
+            maxZoom: 7,
+            animate: !prefersReducedMotion,
+          });
+        } else {
+          collectionMap.flyTo([-5.8, -36.5], 6, { animate: !prefersReducedMotion });
+        }
+        loadRepresentativeRegionLayer();
+        return;
+      }
+
       representativeMarkers.forEach((marker) => marker.remove());
+      representativeRegionLayer?.remove();
+      impactRegionLayer?.remove();
       collectionMarkers.forEach((marker) => marker.addTo(collectionMap));
       if (collectionUserMarker && currentCollectionPosition) collectionUserMarker.addTo(collectionMap);
 
@@ -1380,6 +1544,8 @@ document.addEventListener('DOMContentLoaded', () => {
     collectionMapModeButtons.forEach((button) => {
       button.addEventListener('click', () => setCollectionMapMode(button.dataset.mapMode));
     });
+
+    collectionImpactButton?.addEventListener('click', () => setCollectionMapMode('impact'));
 
     representativeMapButtons.forEach((button) => {
       button.addEventListener('click', () => {
