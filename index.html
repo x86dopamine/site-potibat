@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=20261219-regional-representatives">
+  <link rel="stylesheet" href="styles.css?v=20261219-regional-impact">
 </head>
 <body>
 
@@ -483,16 +483,23 @@
             <div class="collection-map-modes" role="group" aria-label="Camadas exibidas no mapa">
               <button type="button" data-map-mode="collection" aria-pressed="true">Pontos de coleta</button>
               <button type="button" data-map-mode="representatives" aria-pressed="false">Representantes regionais</button>
+              <button type="button" data-map-mode="impact" aria-pressed="false">Impacto no RN</button>
             </div>
             <div
               id="collection-map"
               class="collection-map"
               role="region"
-              aria-label="Mapa com pontos de coleta e representantes oficiais do Poti Transforma"
+              aria-label="Mapa com pontos de coleta, regiões dos representantes e o impacto no Rio Grande do Norte"
             ></div>
             <div class="collection-map-fallback" data-collection-map-fallback>
               <span class="collection-loader" aria-hidden="true"></span>
               <p>Carregando mapa dos pontos de coleta...</p>
+            </div>
+            <div class="representative-map-legend" data-regional-legend hidden aria-label="Legenda das regiões destacadas">
+              <span><i class="regional-map-swatch regional-map-swatch--north" aria-hidden="true"></i>Norte · ParaTech</span>
+              <span><i class="regional-map-swatch regional-map-swatch--south" aria-hidden="true"></i>Sul · Trail Blazers</span>
+              <span><i class="regional-map-swatch regional-map-swatch--southeast" aria-hidden="true"></i>Sudeste · Tucanus</span>
+              <span class="regional-map-legend-impact"><i class="regional-map-swatch regional-map-swatch--impact" aria-hidden="true"></i>RN · +1.500 cadeiras</span>
             </div>
             <div class="collection-route-summary" data-route-summary hidden></div>
           </div>
@@ -507,9 +514,9 @@
 
           <div class="regional-network-grid">
             <article class="regional-team-card regional-team-card--north">
-              <div class="regional-team-identity" aria-hidden="true">
-                <span class="regional-team-monogram">PT</span>
-                <span class="regional-team-mark">NORTE</span>
+              <div class="regional-team-identity regional-team-identity--pair" role="group" aria-label="Logos das equipes ParaTech">
+                <img data-team-logo="paratech-ftc-22978" alt="Logo da ParaTech FTC, equipe 22978" loading="lazy" decoding="async">
+                <img data-team-logo="paratech-frc-9302" alt="Logo da ParaTech FRC, equipe 9302" loading="lazy" decoding="async">
               </div>
               <div class="regional-team-copy">
                 <span class="regional-team-region">Norte · Belém/PA</span>
@@ -527,9 +534,8 @@
             </article>
 
             <article class="regional-team-card regional-team-card--south">
-              <div class="regional-team-identity" aria-hidden="true">
-                <span class="regional-team-monogram">TB</span>
-                <span class="regional-team-mark">TRILHA</span>
+              <div class="regional-team-identity" role="group" aria-label="Logo da equipe The Brazilian Trail Blazers">
+                <img data-team-logo="trailblazers-frc-1772" alt="Logo da equipe The Brazilian Trail Blazers, 1772" loading="lazy" decoding="async">
               </div>
               <div class="regional-team-copy">
                 <span class="regional-team-region">Sul · Gravataí/RS</span>
@@ -544,9 +550,8 @@
             </article>
 
             <article class="regional-team-card regional-team-card--southeast">
-              <div class="regional-team-identity" aria-hidden="true">
-                <span class="regional-team-monogram">T</span>
-                <span class="regional-team-mark">TUCANUS</span>
+              <div class="regional-team-identity" role="group" aria-label="Logo da equipe Tucanus">
+                <img data-team-logo="tucanus-frc-9050" alt="Logo da equipe Tucanus, 9050" loading="lazy" decoding="async">
               </div>
               <div class="regional-team-copy">
                 <span class="regional-team-region">Sudeste · Nova Friburgo/RJ</span>
@@ -559,6 +564,21 @@
               </div>
               <button class="regional-team-map-button" type="button" data-select-representative="tucanus-sudeste" aria-pressed="false">Ver no mapa</button>
             </article>
+          </div>
+        </section>
+
+        <section class="regional-impact" aria-labelledby="regional-impact-title">
+          <div class="regional-impact-copy">
+            <p class="eyebrow">// IMPACTO_NO_RN</p>
+            <h3 id="regional-impact-title">Onde a transformação já chegou</h3>
+            <p>A mobilização das tampinhas no Rio Grande do Norte já resultou em mais de 1.500 cadeiras de rodas doadas.</p>
+            <a class="regional-impact-source" href="https://agenciafotec.com.br/2025/12/13/quando-a-solidariedade-muda-vidas-conheca-a-historia-do-projeto-tampinhas-da-inclusao/" target="_blank" rel="noopener noreferrer">Reportagem sobre o impacto no RN ↗</a>
+          </div>
+          <div class="regional-impact-stat">
+            <span class="regional-impact-location">Rio Grande do Norte</span>
+            <strong>+1.500</strong>
+            <span>cadeiras de rodas doadas</span>
+            <button type="button" data-select-impact>Ver o RN no mapa</button>
           </div>
         </section>
 
@@ -1773,7 +1793,8 @@
   </footer>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
-  <script src="script.js?v=20261219-regional-representatives"></script>
+  <script src="assets/teams/representative-logos.js?v=20261219"></script>
+  <script src="script.js?v=20261219-regional-impact"></script>
 </body>
 </html>
 
