@@ -468,6 +468,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const collectionLocationButton = document.querySelector('[data-find-collection]');
   const collectionEntryButtons = document.querySelectorAll('[data-collection-entry]');
   const collectionPointsContainer = document.querySelector('[data-collection-points]');
+  const collectionMapModeButtons = document.querySelectorAll('[data-map-mode]');
+  const representativeMapButtons = document.querySelectorAll('[data-select-representative]');
 
   const collectionPoints = [
     {
@@ -824,6 +826,49 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   ];
 
+  const regionalRepresentatives = [
+    {
+      id: 'paratech-norte',
+      name: 'ParaTech',
+      region: 'Norte',
+      city: 'Belém/PA',
+      latitude: -1.4558,
+      longitude: -48.5039,
+      markerLabel: 'PT',
+      markerType: 'north',
+      teams: [
+        { program: 'FTC', number: '22978', url: 'https://ftc-events.firstinspires.org/team/22978' },
+        { program: 'FRC', number: '9302', url: 'https://frc-events.firstinspires.org/team/9302' },
+      ],
+    },
+    {
+      id: 'trail-blazers-sul',
+      name: 'The Brazilian Trail Blazers',
+      region: 'Sul',
+      city: 'Gravataí/RS',
+      latitude: -29.942,
+      longitude: -50.992,
+      markerLabel: 'TB',
+      markerType: 'south',
+      teams: [
+        { program: 'FRC', number: '1772', url: 'https://frc-events.firstinspires.org/team/1772' },
+      ],
+    },
+    {
+      id: 'tucanus-sudeste',
+      name: 'Tucanus',
+      region: 'Sudeste',
+      city: 'Nova Friburgo/RJ',
+      latitude: -22.281,
+      longitude: -42.531,
+      markerLabel: 'TU',
+      markerType: 'southeast',
+      teams: [
+        { program: 'FRC', number: '9050', url: 'https://frc-events.firstinspires.org/team/9050' },
+      ],
+    },
+  ];
+
   if (
     collectionSection &&
     collectionMapElement &&
@@ -877,7 +922,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const collectionCards = Array.from(document.querySelectorAll('[data-collection-card]'));
     const collectionMarkers = new Map();
+    const representativeMarkers = new Map();
     let collectionMap = null;
+    let currentCollectionMapMode = 'collection';
     let collectionRouteLayer = null;
     let collectionUserMarker = null;
     let currentCollectionPosition = null;
@@ -986,6 +1033,27 @@ document.addEventListener('DOMContentLoaded', () => {
         pointBounds.push([point.latitude, point.longitude]);
       });
 
+      regionalRepresentatives.forEach((representative) => {
+        const representativeIcon = window.L.divIcon({
+          className: '',
+          html: `<span class="regional-representative-marker regional-representative-marker--${representative.markerType}" aria-label="${representative.name}, representante da região ${representative.region}">${representative.markerLabel}</span>`,
+          iconSize: [58, 58],
+          iconAnchor: [29, 29],
+          popupAnchor: [0, -28],
+        });
+        const teamLinks = representative.teams
+          .map((team) => `<a href="${team.url}" target="_blank" rel="noopener noreferrer">${team.program} #${team.number}</a>`)
+          .join(' · ');
+        const representativeMarker = window.L.marker(
+          [representative.latitude, representative.longitude],
+          { icon: representativeIcon, zIndexOffset: 500 }
+        ).bindPopup(
+          `<div class="representative-popup"><strong>${representative.name}</strong><span>Representante oficial do PotiTransforma · Região ${representative.region}</span><span>${representative.city} · localização aproximada no município</span>${teamLinks}</div>`
+        );
+
+        representativeMarkers.set(representative.id, representativeMarker);
+      });
+
       collectionMap.fitBounds(pointBounds, {
         padding: [42, 42],
         maxZoom: 8,
@@ -994,6 +1062,62 @@ document.addEventListener('DOMContentLoaded', () => {
       collectionMapShell?.classList.add('is-ready');
       window.setTimeout(() => collectionMap.invalidateSize(), 120);
       return true;
+    }
+
+    function setCollectionMapMode(mode, focusId = null) {
+      if (!initializeCollectionMap()) return;
+
+      currentCollectionMapMode = mode === 'representatives' ? 'representatives' : 'collection';
+      collectionMapModeButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.mapMode === currentCollectionMapMode));
+      });
+      representativeMapButtons.forEach((button) => {
+        button.setAttribute(
+          'aria-pressed',
+          String(currentCollectionMapMode === 'representatives' && button.dataset.selectRepresentative === focusId)
+        );
+      });
+      collectionRouteLayer?.remove();
+      collectionRouteLayer = null;
+      collectionRouteSummary.hidden = true;
+
+      if (currentCollectionMapMode === 'representatives') {
+        collectionMarkers.forEach((marker) => marker.remove());
+        collectionUserMarker?.remove();
+        representativeMarkers.forEach((marker) => marker.addTo(collectionMap));
+
+        const targetMarker = focusId ? representativeMarkers.get(focusId) : null;
+        if (targetMarker) {
+          const representative = regionalRepresentatives.find((item) => item.id === focusId);
+          collectionMap.flyTo([representative.latitude, representative.longitude], 11, {
+            animate: !prefersReducedMotion,
+          });
+          targetMarker.openPopup();
+        } else {
+          collectionMap.fitBounds(
+            regionalRepresentatives.map((representative) => [representative.latitude, representative.longitude]),
+            { padding: [54, 54], maxZoom: 5, animate: !prefersReducedMotion }
+          );
+        }
+        return;
+      }
+
+      representativeMarkers.forEach((marker) => marker.remove());
+      collectionMarkers.forEach((marker) => marker.addTo(collectionMap));
+      if (collectionUserMarker && currentCollectionPosition) collectionUserMarker.addTo(collectionMap);
+
+      if (focusId) {
+        const point = getCollectionPoint(focusId);
+        if (point) {
+          collectionMap.flyTo([point.latitude, point.longitude], 15, { animate: !prefersReducedMotion });
+          collectionMarkers.get(point.id)?.openPopup();
+        }
+      } else {
+        collectionMap.fitBounds(
+          collectionPoints.map((point) => [point.latitude, point.longitude]),
+          { padding: [42, 42], maxZoom: 8, animate: !prefersReducedMotion }
+        );
+      }
     }
 
     function updateExternalRoutes(origin) {
@@ -1149,6 +1273,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!point) return;
 
       initializeCollectionMap();
+      if (currentCollectionMapMode !== 'collection') setCollectionMapMode('collection', point.id);
       activateCollectionCard(point.id);
 
       if (collectionMap && !currentCollectionPosition) {
@@ -1204,6 +1329,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isFindingCollectionPoint) return;
 
       initializeCollectionMap();
+      if (currentCollectionMapMode !== 'collection') setCollectionMapMode('collection');
 
       if (!('geolocation' in navigator)) {
         setCollectionStatus('Seu navegador não oferece geolocalização. Use os links “Abrir rota” nos pontos de coleta.', 'error');
@@ -1250,6 +1376,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     collectionLocationButton.addEventListener('click', requestNearestCollectionPoint);
+
+    collectionMapModeButtons.forEach((button) => {
+      button.addEventListener('click', () => setCollectionMapMode(button.dataset.mapMode));
+    });
+
+    representativeMapButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        setCollectionMapMode('representatives', button.dataset.selectRepresentative);
+      });
+    });
 
     collectionEntryButtons.forEach((entryButton) => {
       entryButton.addEventListener('click', (event) => {
