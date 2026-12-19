@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=20261219-founder-map-v2">
+  <link rel="stylesheet" href="styles.css?v=20261219-brazil-only">
 </head>
 <body>
 
@@ -529,7 +529,7 @@
           </div>
 
           <article class="regional-team-card regional-team-card--founder">
-            <div class="regional-team-identity" role="group" aria-label="Logo da equipe fundadora POTIBAT">
+            <div class="regional-team-identity regional-team-identity--founder" role="group" aria-label="Logo da equipe fundadora POTIBAT">
               <img src="assets/logo-potibat.png" alt="Logo da equipe FRC POTIBAT 9048" loading="lazy" decoding="async">
             </div>
             <div class="regional-team-copy">
@@ -541,6 +541,7 @@
                 </a>
               </div>
             </div>
+            <button class="regional-team-map-button" type="button" data-select-founder-region aria-pressed="false">Ver na região</button>
           </article>
 
           <h4 class="regional-network-representatives-title">Representantes oficiais por região</h4>
@@ -1810,8 +1811,8 @@
   </footer>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
-  <script src="assets/teams/representative-logos.js?v=20261219-founder-map-v2"></script>
-  <script src="script.js?v=20261219-founder-map-v2"></script>
+  <script src="assets/teams/representative-logos.js?v=20261219-brazil-only"></script>
+  <script src="script.js?v=20261219-brazil-only"></script>
 </body>
 </html>
 
