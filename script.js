@@ -958,6 +958,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let representativeRegionLayer = null;
     let representativeRegionRequest = null;
     let hasMapFocus = false;
+    let collectionPointsAreVisible = false;
     let collectionRouteLayer = null;
     let collectionUserMarker = null;
     let currentCollectionPosition = null;
@@ -1156,7 +1157,6 @@ document.addEventListener('DOMContentLoaded', () => {
           icon: markerIcon,
           zIndexOffset: markerType === 'sesi' ? 300 : 0,
         })
-          .addTo(collectionMap)
           .bindPopup(`<strong>${point.name}</strong><span>${point.address}</span>`);
 
         marker.on('click', () => activateCollectionCard(point.id));
@@ -1197,10 +1197,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const founderIcon = window.L.divIcon({
         className: '',
-        html: '<span class="founder-map-marker" role="img" aria-label="POTIBAT equipe 9048, equipe fundadora do projeto"><img src="assets/logo-potibat.png" alt=""></span>',
-        iconSize: [96, 96],
-        iconAnchor: [48, 48],
-        popupAnchor: [0, -48],
+        html: '<span class="regional-representative-marker regional-representative-marker--founder regional-representative-marker--single" role="img" aria-label="POTIBAT equipe 9048, equipe fundadora do projeto. Clique para abrir os pontos de coleta do RN."><img src="assets/logo-potibat.png" alt=""></span>',
+        iconSize: [66, 66],
+        iconAnchor: [33, 33],
+        popupAnchor: [0, -28],
       });
       founderMapMarker = window.L.marker([-8.4, -41], {
         icon: founderIcon,
@@ -1208,6 +1208,8 @@ document.addEventListener('DOMContentLoaded', () => {
         zIndexOffset: 900,
       }).addTo(collectionMap);
       founderMapMarker.on('click', () => {
+        collectionPointsAreVisible = true;
+        collectionMarkers.forEach((marker) => marker.addTo(collectionMap));
         hasMapFocus = true;
         collectionRouteLayer?.remove();
         collectionRouteLayer = null;
@@ -1220,11 +1222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setCollectionStatus('Os pontos de coleta cadastrados no RN estão destacados no mapa.');
       });
 
-      collectionMap.fitBounds(pointBounds, {
-        padding: [42, 42],
-        maxZoom: 8,
-        animate: !prefersReducedMotion,
-      });
+      collectionMap.setView([-15, -52], 4, { animate: !prefersReducedMotion });
       collectionMap.on('zoomend', () => {
         collectionMapShell?.classList.toggle('is-regional-overview', collectionMap.getZoom() <= 5);
       });
@@ -1406,6 +1404,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!point) return;
 
       initializeCollectionMap();
+      if (!collectionPointsAreVisible) {
+        const founderPosition = founderMapMarker?.getLatLng();
+        if (founderPosition) {
+          hasMapFocus = true;
+          collectionMap.flyTo(founderPosition, 5.6, { animate: !prefersReducedMotion });
+        }
+        setCollectionStatus('Clique na logo POTIBAT #9048 no mapa para abrir os pontos de coleta do RN.');
+        return;
+      }
       activateCollectionCard(point.id);
 
       if (collectionMap && !currentCollectionPosition) {
@@ -1462,6 +1469,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isFindingCollectionPoint) return;
 
       initializeCollectionMap();
+      if (!collectionPointsAreVisible) {
+        setCollectionStatus('Clique na logo POTIBAT #9048 no mapa para abrir os pontos antes de buscar o mais próximo.');
+        return;
+      }
 
       if (!('geolocation' in navigator)) {
         setCollectionStatus('Seu navegador não oferece geolocalização. Use os links “Abrir rota” nos pontos de coleta.', 'error');
