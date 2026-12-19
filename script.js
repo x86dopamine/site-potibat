@@ -814,6 +814,14 @@ document.addEventListener('DOMContentLoaded', () => {
       longitude: -35.2179,
       markerType: 'inclusao',
     },
+    {
+      id: 'ferreira-costa-natal',
+      name: 'Ferreira Costa Natal',
+      address: 'Av. Engenheiro Roberto Freire, 142 — Capim Macio, Natal/RN — CEP 59078-600',
+      latitude: -5.8504072,
+      longitude: -35.2072215,
+      markerType: 'inclusao',
+    },
   ];
 
   if (
