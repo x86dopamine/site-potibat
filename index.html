@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=20261220-impact-timeline">
+  <link rel="stylesheet" href="styles.css?v=20261220-impact-timeline-v2">
 </head>
 <body>
 
@@ -523,21 +523,39 @@
 
 <section class="impact-timeline" aria-labelledby="impact-timeline-title">
           <div class="impact-timeline-heading">
-            <p class="eyebrow">Linha do tempo</p>
-            <h3 id="impact-timeline-title">Impacto em movimento</h3>
+            <div>
+              <p class="eyebrow">Nossa trajetória</p>
+              <h3 id="impact-timeline-title">Impacto em movimento</h3>
+            </div>
+            <span class="impact-timeline-period">2025 — 2027</span>
           </div>
-          <ol class="impact-timeline-list" aria-label="Resultados de 2025 a 2027">
+          <ol class="impact-timeline-list" aria-label="Linha do tempo de 2025 a 2027">
             <li class="impact-timeline-item">
               <h4>2025</h4>
-              <p>Mais de 45 cadeiras de rodas foram doadas.</p>
+              <span class="impact-timeline-stop" aria-hidden="true"><span></span></span>
+              <div class="impact-timeline-body">
+                <span class="impact-timeline-theme">Mobilidade</span>
+                <p class="impact-timeline-result"><strong>+45</strong><span>cadeiras de rodas</span></p>
+                <p>doadas para levar mais autonomia e mobilidade a quem precisa.</p>
+              </div>
             </li>
             <li class="impact-timeline-item">
               <h4>2026</h4>
-              <p>Mais de 9 toneladas de resíduos plásticos foram retiradas da natureza e convertidas em ajuda para quem precisa.</p>
+              <span class="impact-timeline-stop" aria-hidden="true"><span></span></span>
+              <div class="impact-timeline-body">
+                <span class="impact-timeline-theme">Meio ambiente</span>
+                <p class="impact-timeline-result"><strong>+9 <small>t</small></strong><span>de resíduos plásticos</span></p>
+                <p>retirados da natureza e convertidos em ajuda para quem precisa.</p>
+              </div>
             </li>
-            <li class="impact-timeline-item">
+            <li class="impact-timeline-item impact-timeline-item--future">
               <h4>2027</h4>
-              <p>Muita transformação, impacto e inclusão ainda estão por vir.</p>
+              <span class="impact-timeline-stop" aria-hidden="true"><span></span></span>
+              <div class="impact-timeline-body">
+                <span class="impact-timeline-theme">O próximo capítulo</span>
+                <p class="impact-timeline-promise">Ainda há muito<br>por transformar.<span aria-hidden="true">↗</span></p>
+                <p>Muita transformação, impacto e inclusão ainda estão por vir.</p>
+              </div>
             </li>
           </ol>
         </section>
