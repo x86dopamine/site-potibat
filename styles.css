@@ -1904,6 +1904,17 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+.impact-timeline-context {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-left: 2px solid #7c555f;
+  background: rgb(255 255 255 / 2%);
+  color: #c3b5bc;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
 .impact-timeline-item--future .impact-timeline-detail p {
   max-width: 35ch;
   margin-top: 5px;
