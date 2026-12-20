@@ -1104,6 +1104,11 @@ button:focus-visible {
   background: #fff;
 }
 
+.project-gallery-item--portrait img,
+.project-gallery-item--panorama img {
+  object-fit: contain;
+}
+
 .project-gallery-item span {
   display: block;
   padding: 12px 14px;
