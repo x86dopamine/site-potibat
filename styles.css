@@ -1816,11 +1816,13 @@ button:focus-visible {
 }
 
 .impact-timeline {
-  --timeline-accent: #ff6673;
+  --timeline-accent: var(--color-red);
   margin-top: 24px;
   padding: clamp(20px, 3.5vw, 42px);
-  background: linear-gradient(145deg, #1c1518, #121215 65%);
-  border: 1px solid #3e292e;
+  background:
+    radial-gradient(circle at 92% 50%, rgba(228, 32, 46, 0.18), transparent 36%),
+    linear-gradient(125deg, #1d1518, #121215 64%);
+  border: 1px solid rgba(228, 32, 46, 0.45);
   border-radius: 8px;
 }
 
@@ -1845,7 +1847,7 @@ button:focus-visible {
   display: grid;
   gap: 18px;
   padding-block: clamp(18px, 3vw, 26px);
-  border-top: 1px solid #403137;
+  border-top: 1px solid rgba(228, 32, 46, 0.2);
 }
 
 .impact-timeline-item:last-child { padding-bottom: 0; }
@@ -1908,8 +1910,8 @@ button:focus-visible {
   grid-column: 1 / -1;
   margin-top: 2px;
   padding: 10px 12px;
-  border-left: 2px solid #7c555f;
-  background: rgb(255 255 255 / 2%);
+  border-left: 2px solid rgba(228, 32, 46, 0.45);
+  background: rgba(228, 32, 46, 0.05);
   color: #c3b5bc;
   font-size: 0.84rem;
   line-height: 1.5;
