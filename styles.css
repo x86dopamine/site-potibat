@@ -1873,13 +1873,8 @@ button:focus-visible {
   top: calc(var(--timeline-marker-offset) + 5px);
   bottom: calc(0px - var(--timeline-gap) - var(--timeline-marker-offset) - 5px);
   left: -17px;
-  border-left: 1px solid var(--timeline-accent);
+  border-left: 1px dashed #ba6877;
   content: "";
-}
-
-.impact-timeline-item:nth-last-child(2)::after {
-  border-left-style: dashed;
-  border-color: #ba6877;
 }
 
 .impact-timeline-year {
@@ -1891,8 +1886,9 @@ button:focus-visible {
 
 .impact-timeline-year h4 {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
   line-height: 1;
+  white-space: nowrap;
 }
 
 .impact-timeline-theme {
@@ -1901,10 +1897,39 @@ button:focus-visible {
   line-height: 1.4;
 }
 
+.impact-timeline-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: 20px;
+}
+
+.impact-timeline-results > div {
+  padding-top: 12px;
+  border-top: 1px solid #583238;
+}
+
+.impact-timeline-results h5 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  color: var(--color-text);
+  font-size: 0.86rem;
+}
+
+.impact-timeline-results time {
+  color: #c5b7bd;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
 .impact-timeline-result {
   display: grid;
   gap: 4px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .impact-timeline-result strong {
@@ -1927,14 +1952,6 @@ button:focus-visible {
   line-height: 1.4;
 }
 
-.impact-timeline-result > small,
-.impact-timeline-future-copy {
-  max-width: 33ch;
-  color: #c5b7bd;
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-
 .impact-timeline-item--future {
   isolation: isolate;
   color: #fff7f7;
@@ -1954,33 +1971,37 @@ button:focus-visible {
   z-index: 1;
 }
 
-.impact-timeline-item--future .impact-timeline-theme,
-.impact-timeline-future-copy {
+.impact-timeline-item--future .impact-timeline-theme {
   color: #ffe0e4;
 }
 
 .impact-timeline-promise {
-  margin: 16px 0 8px;
+  margin: 16px 0;
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.6vw, 3rem);
   font-weight: 700;
   line-height: 0.97;
 }
 
-.impact-timeline-future-copy::after {
-  position: absolute;
-  z-index: -1;
-  right: -10px;
-  bottom: 0;
-  width: 68px;
-  height: 68px;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 224, 228, 0.2) 0 1px,
-    transparent 1px 8px
-  );
-  mask-image: linear-gradient(135deg, transparent 18%, #000 100%);
-  content: "";
+.impact-timeline-priorities {
+  display: grid;
+  gap: 12px;
+}
+
+.impact-timeline-priorities > div {
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 224, 228, 0.32);
+}
+
+.impact-timeline-priorities dt {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.impact-timeline-priorities dd {
+  color: #ffe0e4;
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
 @media (min-width: 800px) {
@@ -1988,7 +2009,7 @@ button:focus-visible {
     --timeline-gap: 12px;
     --timeline-marker-offset: 18px;
     --timeline-marker-inset: 24px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.26fr);
+    grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
     padding-left: 0;
   }
 
@@ -2005,13 +2026,8 @@ button:focus-visible {
     right: calc(0px - var(--timeline-gap) - var(--timeline-marker-inset) - 5px);
     bottom: auto;
     left: calc(var(--timeline-marker-inset) + 5px);
-    border-top: 1px solid var(--timeline-accent);
+    border-top: 1px dashed #ba6877;
     border-left: 0;
-  }
-
-  .impact-timeline-item:nth-last-child(2)::after {
-    border-top-style: dashed;
-    border-color: #ba6877;
   }
 }
 
