@@ -1099,6 +1099,11 @@ button:focus-visible {
   transition: transform 520ms var(--ease-emphasized);
 }
 
+.project-gallery-item--partnership img {
+  object-fit: contain;
+  background: #fff;
+}
+
 .project-gallery-item span {
   display: block;
   padding: 12px 14px;
@@ -2344,4 +2349,3 @@ button:focus-visible {
   .hero-video-stage { display: block; }
   .hero-video { transition-duration: 1400ms !important; }
 }
-
