@@ -1872,7 +1872,8 @@ button:focus-visible {
   font-size: 0.86rem;
 }
 
-.impact-timeline-detail time {
+.impact-timeline-detail time,
+.impact-timeline-season-label {
   color: #c3b5bc;
   font-family: var(--font-mono);
   font-size: 0.72rem;
